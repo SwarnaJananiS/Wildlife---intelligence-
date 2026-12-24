@@ -106,6 +106,12 @@
   .legend span { background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:4px 10px; }
   .legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
   #batchTable .better { font-size:15px; }
+  .lgrid { display:grid; grid-template-columns:1.1fr 1fr 1.2fr; gap:16px; }
+  @media (max-width:900px) { .lgrid { grid-template-columns:1fr; } }
+  .lt { font-size:12px; font-weight:800; letter-spacing:.8px; text-transform:uppercase; color:var(--dim); margin-bottom:6px; }
+  #legendCard .legend { margin-top:0; }
+  .rampbar { height:10px; border-radius:6px; width:160px; display:inline-block; vertical-align:middle; margin:0 6px;
+             background:linear-gradient(90deg, rgb(40,40,60), rgb(147,100,30), rgb(255,64,0)); }
   #tip { position:fixed; pointer-events:none; background:#0b0a09ee; border:1px solid var(--line2); border-radius:10px; padding:8px 10px; font-size:12px; display:none; z-index:20; max-width:260px; box-shadow:0 10px 30px #000a; }
   footer { padding:10px 28px 30px; color:var(--faint); font-size:12px; }
 </style>
@@ -132,6 +138,20 @@
     <div class="maps">
       <div class="card"><div class="side"><span class="badge base">BASELINE</span><span class="what">units go to the nearest fire</span></div><canvas class="map" id="mapA" width="512" height="512"></canvas><div class="stats" id="statsA"></div></div>
       <div class="card"><div class="side"><span class="badge ai">AI-OPTIMISED</span><span class="what">units target the highest-risk fire front</span></div><canvas class="map" id="mapB" width="512" height="512"></canvas><div class="stats" id="statsB"></div></div>
+      <div class="card wide" id="legendCard">
+        <div class="lgrid">
+          <div><div class="lt">🗺️ Land <span class="note" id="landNote"></span></div><div class="legend" id="lgLand"></div></div>
+          <div><div class="lt">🔥 Fire</div><div class="legend">
+            <span><i style="background:#ffd23f"></i>Just caught fire</span><span><i style="background:#ff4a1a"></i>Burning</span>
+            <span><i style="background:#2b1d17;border:1px solid #555"></i>Burnt</span><span><i style="background:#4aa8ff"></i>Put out / wetted by a crew</span>
+            <span><i style="background:#c03bd6"></i>Forecast: may burn within 1 hour</span></div></div>
+          <div><div class="lt">🚒 Crews</div><div class="legend">
+            <span><i style="background:#fff;border-radius:50%"></i>Crew (number = unit)</span><span><i style="background:#9aa4b1;border-radius:50%"></i>Crew refilling / returning</span>
+            <span><i style="background:#e3262f"></i>H = crew base</span><span><i style="background:transparent;border:2px dashed #fff"></i>AI waiting spot</span>
+            <span><i style="background:transparent;border-top:2px dashed #fff;height:0;width:14px;margin-top:5px"></i>Where a crew is heading</span>
+            <span>↗ arrow = wind direction</span></div></div>
+        </div>
+      </div>
       <div class="card wide" id="fair"><h2>🧪 Fair test · 30 different fires, same conditions for both sides</h2>
         <div class="row" style="align-items:center"><button class="primary" id="batch">▶ Test 30 fires</button> <span class="note" id="batchNote">One fire can be lucky or unlucky. This runs 30 fires with the current settings and shows the averages.</span></div>
         <table id="batchTable" style="margin-top:10px"></table></div>
@@ -143,13 +163,6 @@
       <div class="card"><h2>🚨 Early warning · when fire reaches people</h2><table class="warn" id="warn"></table>
         <p class="note" id="warnNote"></p></div>
       <div class="card wide"><h2>📈 Burned area over time (ha)</h2><canvas id="chart" width="1000" height="170"></canvas></div>
-    </div>
-    <div class="legend">
-      <span><i style="background:#ffd23f"></i>Burning (new)</span><span><i style="background:#ff4a1a"></i>Burning</span>
-      <span><i style="background:#2b1d17"></i>Burnt</span><span><i style="background:#4aa8ff"></i>Extinguished / wetted</span>
-      <span><i style="background:#6e6c70"></i>Rock / water</span><span><i style="background:#fff;border-radius:50%"></i>Unit</span><span><i style="background:#e3262f"></i>Unit base (H)</span>
-      <span><i style="background:#c03bd6"></i>Forecast: may burn in next hour</span>
-      <span><i style="background:transparent;border:2px dashed #fff"></i>AI staging point</span>
     </div>
   </section>
 
@@ -206,6 +219,10 @@
   const CS = 512 / N;
   let ignition = [D.core ? [31, 32] : D.real ? [12, 50] : [20, 22]], A, B, histA, histB, playing = false, timer = null, fcA = null, fcB = null;
 
+  // ---------- land colours (fuelType codes: 0 water, 1 grass, 2 shrub, 3 forest, 4 cropland, 5 built-up, 6 rock/bare, 7 wetland) ----------
+  const LAND_RGB = { 0: [47, 111, 176], 1: [168, 150, 104], 2: [112, 132, 70], 3: [40, 94, 54], 4: [201, 170, 112], 5: [150, 140, 135], 6: [128, 126, 134], 7: [79, 143, 138] };
+  const hex = c => "#" + c.map(v => v.toString(16).padStart(2, "0")).join("");
+
   // ---------- static background layers (drawn once) ----------
   function makeLayer(kind) {
     const c = document.createElement("canvas"); c.width = c.height = N;
@@ -215,7 +232,7 @@
     for (let i = 0; i < N * N; i++) {
       const x = i % N, y = (i / N) | 0;
       let r, gg, b;
-      if (D.water[i] && D.core) { r = 110; gg = 108; b = 112; }                 // official data: rock (cannot burn)
+      if (D.water[i] && D.core) { r = 128; gg = 126; b = 134; }                 // official data: rock (cannot burn)
       else if (D.water[i]) { r = 47; gg = 111; b = 176; }
       else if (kind === "risk" || kind === "drisk") {
         const v = kind === "risk" ? D.risk[i] : D.datasetRisk[i];
@@ -226,11 +243,10 @@
         const ey = D.elevation[Math.min(N - 1, y + 1) * N + x] - D.elevation[Math.max(0, y - 1) * N + x];
         const shade = Math.max(0.55, Math.min(1.25, 1 - (ex + ey) / 120));
         const v = D.vegetation[i], h = (e - emin) / (emax - emin);
-        r = (70 + 60 * (1 - v) + 40 * h) * shade; gg = (90 + 70 * v) * shade; b = (50 + 20 * h) * shade;
+        // one clear colour per land type (see the legend), shaded by the hills, a little brighter where fuel is thin
         const ft = D.fuelType ? D.fuelType[i] : 3;
-        if (ft === 5) { r = 150 * shade; gg = 140 * shade; b = 135 * shade; }          // built-up: grey
-        else if (ft === 4) { r = 185 * shade; gg = 160 * shade; b = 95 * shade; }      // cropland / farms: tan
-        else if (ft === 6) { r = 200 * shade; gg = 185 * shade; b = 160 * shade; }     // bare ground
+        const base = LAND_RGB[ft] || LAND_RGB[3], k = shade * (0.98 - 0.14 * v);
+        r = base[0] * k; gg = base[1] * k; b = base[2] * k;
       }
       img.data.set([r, gg, b, 255], i * 4);
     }
@@ -440,7 +456,22 @@
     $(id).oninput = () => { $(out).textContent = (+$(id).value).toFixed(id === "spread" ? 2 : 0); pause(); reset(); };
   for (const [id, out] of [["ws", "wsV"], ["wd", "wdV"]]) $(id).oninput = () => { $(out).textContent = $(id).value; if (!playing) { A.windOverride = B.windOverride = windOverride(); updateForecast(); draw(); } };
   $("windOn").onchange = () => { A.windOverride = B.windOverride = windOverride(); updateForecast(); draw(); };
-  $("layer").onchange = draw;
+  function landLegend() {
+    const names = D.core ? { 3: "Forest", 2: "Shrub", 1: "Grass", 6: "Rock (cannot burn)" }
+      : D.real ? { 3: "Tree cover (shola / plantation)", 1: "Grassland", 4: "Cropland / farms", 5: "Built-up", 0: "Water (cannot burn)", 6: "Bare ground" }
+      : { 3: "Forest", 2: "Shrub", 1: "Grass", 0: "River (cannot burn)" };
+    const present = new Set(D.fuelType || []);
+    if ($("layer").value === "terrain") {
+      $("lgLand").innerHTML = Object.entries(names).filter(([k]) => present.has(+k) || (+k === 6 && D.core)).map(([k, n]) =>
+        `<span><i style="background:${hex(LAND_RGB[k])}"></i>${n}</span>`).join("") + `<span>darker = shaded slope</span>`;
+      $("landNote").textContent = "";
+    } else {
+      $("lgLand").innerHTML = `<span>Low risk<i class="rampbar"></i>High risk</span>` + (D.core ? `<span><i style="background:${hex(LAND_RGB[6])}"></i>Rock</span>` : "");
+      $("landNote").textContent = $("layer").value === "drisk" ? "· team risk score" : "· chance of catching fire";
+    }
+  }
+  landLegend();
+  $("layer").onchange = () => { landLegend(); draw(); };
   $("fc").onchange = () => { updateForecast(); draw(); };
   $("embers").onchange = () => { pause(); reset(); };
   $("station").onchange = () => { pause(); reset(); };
