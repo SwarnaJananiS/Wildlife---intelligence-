@@ -1,0 +1,60 @@
+{
+  "metrics": {
+    "Logistic Regression": {
+      "roc_auc": 0.788,
+      "accuracy": 0.807,
+      "brier": 0.1381
+    },
+    "Gradient Boosting": {
+      "roc_auc": 0.792,
+      "accuracy": 0.808,
+      "brier": 0.1369
+    }
+  },
+  "importance": [
+    [
+      "risk",
+      0.3156
+    ],
+    [
+      "max_wind_align",
+      0.2792
+    ],
+    [
+      "n_burning",
+      0.2684
+    ],
+    [
+      "vegetation",
+      0.0405
+    ],
+    [
+      "mean_upslope",
+      0.0383
+    ],
+    [
+      "wind_speed",
+      0.0294
+    ],
+    [
+      "moisture",
+      0.0239
+    ],
+    [
+      "fuel_load",
+      0.0037
+    ],
+    [
+      "humidity",
+      0.001
+    ],
+    [
+      "temperature",
+      0.0
+    ],
+    [
+      "slope",
+      0.0
+    ]
+  ]
+}

@@ -1,0 +1,3103 @@
+{
+ "CAL01@18": {
+  "baseline": [
+   {
+    "unit": "U1",
+    "target": 452,
+    "cells": [
+     452,
+     515,
+     258,
+     194,
+     392,
+     329
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U2",
+    "target": 255,
+    "cells": [
+     255,
+     254,
+     381,
+     122,
+     442
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U3",
+    "target": 3777,
+    "cells": [
+     3777,
+     3520
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U4",
+    "target": 3705,
+    "cells": [
+     3705,
+     3509,
+     3573,
+     3701,
+     3961,
+     3380
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U5",
+    "target": 93,
+    "cells": [
+     93,
+     282,
+     285,
+     346,
+     290
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U6",
+    "target": 1992,
+    "cells": [
+     1992,
+     2187,
+     1732,
+     1739,
+     2124,
+     2251,
+     1676,
+     2310,
+     2315
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   }
+  ],
+  "ai": [
+   {
+    "unit": "U4",
+    "target": 1637,
+    "cells": [
+     1637,
+     1636,
+     1571,
+     1572,
+     1508,
+     1635
+    ],
+    "arrive_step": 4,
+    "why": "P(burns within 60 min) 58%, P(burning now) 20%, fuel 0.81, arrives in 40 min"
+   },
+   {
+    "unit": "U1",
+    "target": 1555,
+    "cells": [
+     1555,
+     1556,
+     1620,
+     1684,
+     1621,
+     1491,
+     1492,
+     1428
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 71%, P(burning now) 1%, fuel 0.96, arrives in 30 min"
+   },
+   {
+    "unit": "U6",
+    "target": 2196,
+    "cells": [
+     2196,
+     2068,
+     2262,
+     2132,
+     2325,
+     2134,
+     2260,
+     2326,
+     2069
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 71%, P(burning now) 2%, fuel 0.98, arrives in 30 min"
+   },
+   {
+    "unit": "U2",
+    "target": 1506,
+    "cells": [
+     1505,
+     1506,
+     1569,
+     1634,
+     1312,
+     1504,
+     1440,
+     1377,
+     1311,
+     1568
+    ],
+    "arrive_step": 4,
+    "why": "P(burns within 60 min) 57%, P(burning now) 28%, fuel 0.87, arrives in 40 min"
+   },
+   {
+    "unit": "U3",
+    "target": 2396,
+    "cells": [
+     2459,
+     2395,
+     2396,
+     2523,
+     2461,
+     2524,
+     2525,
+     2460,
+     2458,
+     2331,
+     2522,
+     2332
+    ],
+    "arrive_step": 4,
+    "why": "P(burns within 60 min) 43%, P(burning now) 57%, fuel 0.88, arrives in 40 min"
+   },
+   {
+    "unit": "U5",
+    "target": 1430,
+    "cells": [
+     1368,
+     1304,
+     1430,
+     1302,
+     1369,
+     1366,
+     1367,
+     1622,
+     1236,
+     1429,
+     1433,
+     1241,
+     1559,
+     1176
+    ],
+    "arrive_step": 4,
+    "why": "P(burns within 60 min) 41%, P(burning now) 59%, fuel 0.68, arrives in 40 min"
+   }
+  ],
+  "expected_new_60": {
+   "no_action": 184.07,
+   "baseline": 183.75,
+   "ai": 172.555
+  }
+ },
+ "CAL01@30": {
+  "baseline": [
+   {
+    "unit": "U1",
+    "target": 577,
+    "cells": [
+     577,
+     515,
+     452,
+     769,
+     258
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U2",
+    "target": 819,
+    "cells": [
+     819,
+     818,
+     882,
+     757,
+     821,
+     945,
+     950,
+     1008,
+     687,
+     823
+    ],
+    "arrive_step": 2,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U3",
+    "target": 3909,
+    "cells": [
+     3909,
+     3975,
+     3777,
+     3849
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U4",
+    "target": 3443,
+    "cells": [
+     3443,
+     3379,
+     3380,
+     3444,
+     3509,
+     3573
+    ],
+    "arrive_step": 2,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U5",
+    "target": 659,
+    "cells": [
+     659,
+     593,
+     466,
+     534,
+     726,
+     848,
+     854,
+     916,
+     975
+    ],
+    "arrive_step": 3,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U6",
+    "target": 2633,
+    "cells": [
+     2633,
+     2507,
+     2572,
+     2381,
+     2437,
+     2310,
+     2315,
+     2950,
+     2954
+    ],
+    "arrive_step": 2,
+    "why": "nearest hot reading"
+   }
+  ],
+  "ai": [
+   {
+    "unit": "U4",
+    "target": 2788,
+    "cells": [
+     2788,
+     2723,
+     2787,
+     2660,
+     2786,
+     2722
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 79%, P(burning now) 15%, fuel 0.97, arrives in 30 min"
+   },
+   {
+    "unit": "U1",
+    "target": 1549,
+    "cells": [
+     1549,
+     1614,
+     1615,
+     1550,
+     1485,
+     1486,
+     1613,
+     1678
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 62%, P(burning now) 31%, fuel 0.68, arrives in 30 min"
+   },
+   {
+    "unit": "U6",
+    "target": 2574,
+    "cells": [
+     2574,
+     2510,
+     2637,
+     2639,
+     2445,
+     2446,
+     2573,
+     2576,
+     2509
+    ],
+    "arrive_step": 2,
+    "why": "P(burns within 60 min) 74%, P(burning now) 23%, fuel 0.85, arrives in 20 min"
+   },
+   {
+    "unit": "U2",
+    "target": 1514,
+    "cells": [
+     1514,
+     1578,
+     1643,
+     1642,
+     1579,
+     1513,
+     1577,
+     1515,
+     1450,
+     1641
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 57%, P(burning now) 43%, fuel 0.91, arrives in 30 min"
+   },
+   {
+    "unit": "U3",
+    "target": 2965,
+    "cells": [
+     2965,
+     2964,
+     2900,
+     2963,
+     2901,
+     2899,
+     2770,
+     2902,
+     3093,
+     2834,
+     2771,
+     3092
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 74%, P(burning now) 26%, fuel 0.96, arrives in 30 min"
+   },
+   {
+    "unit": "U5",
+    "target": 1121,
+    "cells": [
+     1121,
+     1249,
+     1185,
+     1187,
+     1252,
+     1186,
+     1250,
+     1120,
+     1251,
+     1184,
+     1119,
+     1182,
+     1057,
+     1183
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 35%, P(burning now) 48%, fuel 0.67, arrives in 30 min"
+   }
+  ],
+  "expected_new_60": {
+   "no_action": 340.94,
+   "baseline": 337.77,
+   "ai": 328.545
+  }
+ },
+ "CAL01@42": {
+  "baseline": [
+   {
+    "unit": "U1",
+    "target": 138,
+    "cells": [
+     138,
+     267,
+     77,
+     332,
+     206,
+     392
+    ],
+    "arrive_step": 2,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U2",
+    "target": 507,
+    "cells": [
+     507,
+     442,
+     698,
+     254,
+     255,
+     766,
+     767,
+     694,
+     823
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U3",
+    "target": 3397,
+    "cells": [
+     3397,
+     3202,
+     3266,
+     3394,
+     3400,
+     3138,
+     3529,
+     3078,
+     3520
+    ],
+    "arrive_step": 2,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U4",
+    "target": 3446,
+    "cells": [
+     3446,
+     3445,
+     3509,
+     3510,
+     3444,
+     3573
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U5",
+    "target": 93,
+    "cells": [
+     93,
+     287,
+     225,
+     346
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U6",
+    "target": 2629,
+    "cells": [
+     2629,
+     2499,
+     2755,
+     2758,
+     2437,
+     2377,
+     2633,
+     2889,
+     2304
+    ],
+    "arrive_step": 2,
+    "why": "nearest hot reading"
+   }
+  ],
+  "ai": [
+   {
+    "unit": "U4",
+    "target": 3053,
+    "cells": [
+     3053,
+     3179,
+     3115,
+     2925,
+     2923,
+     3052
+    ],
+    "arrive_step": 2,
+    "why": "P(burns within 60 min) 74%, P(burning now) 25%, fuel 0.99, arrives in 20 min"
+   },
+   {
+    "unit": "U1",
+    "target": 1735,
+    "cells": [
+     1800,
+     1735,
+     1801,
+     1609,
+     1736,
+     1671,
+     1734,
+     1672
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 50%, P(burning now) 28%, fuel 0.84, arrives in 30 min"
+   },
+   {
+    "unit": "U6",
+    "target": 3408,
+    "cells": [
+     3408,
+     3471,
+     3409,
+     3536,
+     3538,
+     3407,
+     3343,
+     3279,
+     3344
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 63%, P(burning now) 37%, fuel 1.00, arrives in 30 min"
+   },
+   {
+    "unit": "U2",
+    "target": 1584,
+    "cells": [
+     1584,
+     1713,
+     1712,
+     1648,
+     1649,
+     1585,
+     1711,
+     1647,
+     1586,
+     1646
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 58%, P(burning now) 30%, fuel 0.74, arrives in 30 min"
+   },
+   {
+    "unit": "U3",
+    "target": 3212,
+    "cells": [
+     3212,
+     3277,
+     3083,
+     3018,
+     3019,
+     3148,
+     3082,
+     3214,
+     3340,
+     3147,
+     3017,
+     3278
+    ],
+    "arrive_step": 2,
+    "why": "P(burns within 60 min) 76%, P(burning now) 24%, fuel 0.59, arrives in 20 min"
+   },
+   {
+    "unit": "U5",
+    "target": 1102,
+    "cells": [
+     1102,
+     1101,
+     1100,
+     1292,
+     1163,
+     1164,
+     1104,
+     1167,
+     1039,
+     1294,
+     1165,
+     1230,
+     1293,
+     1166
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 8%, P(burning now) 78%, fuel 0.79, arrives in 30 min"
+   }
+  ],
+  "expected_new_60": {
+   "no_action": 461.615,
+   "baseline": 454.78,
+   "ai": 450.945
+  }
+ },
+ "CAL01@54": {
+  "baseline": [
+   {
+    "unit": "U1",
+    "target": 651,
+    "cells": [
+     651,
+     586,
+     778,
+     392,
+     847,
+     907,
+     332,
+     333
+    ],
+    "arrive_step": 2,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U2",
+    "target": 185,
+    "cells": [
+     185,
+     122,
+     117,
+     254,
+     507
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U3",
+    "target": 3970,
+    "cells": [
+     3970,
+     3971,
+     3777,
+     3781,
+     3975
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U4",
+    "target": 3839,
+    "cells": [
+     3839,
+     3774,
+     3966,
+     3706,
+     4026
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U5",
+    "target": 35,
+    "cells": [
+     35,
+     225,
+     231,
+     287,
+     294,
+     295
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U6",
+    "target": 1859,
+    "cells": [
+     1859,
+     1797,
+     1925,
+     1605,
+     1671,
+     1863,
+     2115,
+     1536,
+     1544
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   }
+  ],
+  "ai": [
+   {
+    "unit": "U4",
+    "target": 3941,
+    "cells": [
+     3941,
+     3940,
+     3939,
+     3877,
+     4004,
+     4003
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 58%, P(burning now) 17%, fuel 0.84, arrives in 30 min"
+   },
+   {
+    "unit": "U1",
+    "target": 589,
+    "cells": [
+     589,
+     590,
+     653,
+     463,
+     716,
+     719,
+     652,
+     525
+    ],
+    "arrive_step": 2,
+    "why": "P(burns within 60 min) 65%, P(burning now) 35%, fuel 1.00, arrives in 20 min"
+   },
+   {
+    "unit": "U6",
+    "target": 663,
+    "cells": [
+     663,
+     597,
+     726,
+     534,
+     601,
+     598,
+     789,
+     725,
+     727
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 63%, P(burning now) 24%, fuel 0.95, arrives in 30 min"
+   },
+   {
+    "unit": "U2",
+    "target": 751,
+    "cells": [
+     751,
+     815,
+     685,
+     814,
+     621,
+     750,
+     877,
+     813,
+     878,
+     879
+    ],
+    "arrive_step": 2,
+    "why": "P(burns within 60 min) 68%, P(burning now) 18%, fuel 0.98, arrives in 20 min"
+   },
+   {
+    "unit": "U3",
+    "target": 3723,
+    "cells": [
+     3723,
+     3724,
+     3726,
+     3721,
+     3852,
+     3786,
+     3785,
+     3789,
+     3657,
+     3593,
+     3659,
+     3851
+    ],
+    "arrive_step": 2,
+    "why": "P(burns within 60 min) 47%, P(burning now) 38%, fuel 0.98, arrives in 20 min"
+   },
+   {
+    "unit": "U5",
+    "target": 748,
+    "cells": [
+     748,
+     942,
+     746,
+     681,
+     941,
+     682,
+     745,
+     683,
+     943,
+     618,
+     619,
+     809,
+     617,
+     747
+    ],
+    "arrive_step": 2,
+    "why": "P(burns within 60 min) 69%, P(burning now) 31%, fuel 0.87, arrives in 20 min"
+   }
+  ],
+  "expected_new_60": {
+   "no_action": 425.28,
+   "baseline": 415.99,
+   "ai": 415.665
+  }
+ },
+ "CAL01@66": {
+  "baseline": [
+   {
+    "unit": "U1",
+    "target": 325,
+    "cells": [
+     325,
+     326,
+     195,
+     199,
+     452,
+     194,
+     392,
+     515
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U2",
+    "target": 187,
+    "cells": [
+     187,
+     122,
+     185,
+     190,
+     254,
+     380,
+     127,
+     507
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U3",
+    "target": 3905,
+    "cells": [
+     3905,
+     3970,
+     3777,
+     3971,
+     3716
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U4",
+    "target": 4029,
+    "cells": [
+     4029,
+     3966,
+     3839,
+     3774,
+     3961,
+     3704
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U5",
+    "target": 353,
+    "cells": [
+     353,
+     287,
+     286,
+     420,
+     157,
+     285,
+     549,
+     607,
+     612,
+     613,
+     156,
+     294,
+     476,
+     604
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U6",
+    "target": 2113,
+    "cells": [
+     2113,
+     2114,
+     2115,
+     1920,
+     1922,
+     2304,
+     1859,
+     1925,
+     2245
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   }
+  ],
+  "ai": [
+   {
+    "unit": "U4",
+    "target": 2425,
+    "cells": [
+     2425,
+     2297,
+     2489,
+     2360,
+     2488,
+     2490
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 53%, P(burning now) 24%, fuel 0.87, arrives in 30 min"
+   },
+   {
+    "unit": "U1",
+    "target": 78,
+    "cells": [
+     78,
+     81,
+     80,
+     77,
+     76,
+     75,
+     142,
+     13
+    ],
+    "arrive_step": 2,
+    "why": "P(burns within 60 min) 82%, P(burning now) 14%, fuel 1.00, arrives in 20 min"
+   },
+   {
+    "unit": "U6",
+    "target": 454,
+    "cells": [
+     260,
+     454,
+     388,
+     259,
+     391,
+     261,
+     518,
+     453,
+     390
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 39%, P(burning now) 53%, fuel 0.93, arrives in 30 min"
+   },
+   {
+    "unit": "U2",
+    "target": 697,
+    "cells": [
+     697,
+     761,
+     570,
+     825,
+     567,
+     824,
+     631,
+     696,
+     826,
+     759
+    ],
+    "arrive_step": 2,
+    "why": "P(burns within 60 min) 68%, P(burning now) 29%, fuel 1.00, arrives in 20 min"
+   },
+   {
+    "unit": "U3",
+    "target": 4052,
+    "cells": [
+     4052,
+     4053,
+     3988,
+     4049,
+     3990,
+     4056,
+     4054,
+     3989,
+     4050,
+     3993,
+     3992,
+     4047
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 25%, P(burning now) 63%, fuel 0.95, arrives in 30 min"
+   },
+   {
+    "unit": "U5",
+    "target": 155,
+    "cells": [
+     153,
+     155,
+     26,
+     154,
+     24,
+     27,
+     92,
+     90,
+     87,
+     89,
+     152,
+     156,
+     23,
+     91
+    ],
+    "arrive_step": 1,
+    "why": "P(burns within 60 min) 68%, P(burning now) 32%, fuel 0.89, arrives in 10 min"
+   }
+  ],
+  "expected_new_60": {
+   "no_action": 199.22,
+   "baseline": 191.585,
+   "ai": 193.145
+  }
+ },
+ "BLIND01@18": {
+  "baseline": [
+   {
+    "unit": "U1",
+    "target": 640,
+    "cells": [
+     640,
+     704,
+     451,
+     453,
+     963
+    ],
+    "arrive_step": 2,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U2",
+    "target": 633,
+    "cells": [
+     633,
+     696,
+     697,
+     760,
+     441,
+     377
+    ],
+    "arrive_step": 2,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U3",
+    "target": 3841,
+    "cells": [
+     3841,
+     4035,
+     3587
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U4",
+    "target": 3952,
+    "cells": [
+     3952,
+     3825,
+     4076,
+     3634,
+     4075
+    ],
+    "arrive_step": 2,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U5",
+    "target": 223,
+    "cells": [
+     223,
+     159,
+     284
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U6",
+    "target": 1793,
+    "cells": [
+     1793,
+     1728,
+     1540
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   }
+  ],
+  "ai": [
+   {
+    "unit": "U4",
+    "target": 2147,
+    "cells": [
+     2147,
+     2148,
+     2149,
+     2021,
+     2083,
+     2020
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 64%, P(burning now) 18%, fuel 0.74, arrives in 30 min"
+   },
+   {
+    "unit": "U1",
+    "target": 1368,
+    "cells": [
+     1368,
+     1433,
+     1304,
+     1369,
+     1434,
+     1430,
+     1495,
+     1240
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 68%, P(burning now) 6%, fuel 0.94, arrives in 30 min"
+   },
+   {
+    "unit": "U6",
+    "target": 2196,
+    "cells": [
+     2196,
+     2262,
+     2325,
+     2068,
+     2134,
+     2132,
+     2197,
+     2261,
+     2133
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 70%, P(burning now) 2%, fuel 0.98, arrives in 30 min"
+   },
+   {
+    "unit": "U2",
+    "target": 1956,
+    "cells": [
+     1828,
+     1829,
+     1893,
+     1957,
+     1956,
+     1764,
+     1763,
+     1958,
+     2085,
+     1892
+    ],
+    "arrive_step": 4,
+    "why": "P(burns within 60 min) 9%, P(burning now) 86%, fuel 0.93, arrives in 40 min"
+   },
+   {
+    "unit": "U3",
+    "target": 2395,
+    "cells": [
+     2395,
+     2459,
+     2333,
+     2329,
+     2396,
+     2523,
+     2397,
+     2458,
+     2328,
+     2264,
+     2460,
+     2269
+    ],
+    "arrive_step": 4,
+    "why": "P(burns within 60 min) 65%, P(burning now) 27%, fuel 0.97, arrives in 40 min"
+   },
+   {
+    "unit": "U5",
+    "target": 1637,
+    "cells": [
+     1571,
+     1506,
+     1701,
+     1637,
+     1508,
+     1572,
+     1634,
+     1699,
+     1698,
+     1636,
+     1443,
+     1766,
+     1700,
+     1507
+    ],
+    "arrive_step": 5,
+    "why": "P(burns within 60 min) 54%, P(burning now) 24%, fuel 0.81, arrives in 50 min"
+   }
+  ],
+  "expected_new_60": {
+   "no_action": 183.425,
+   "baseline": 183.425,
+   "ai": 173.925
+  }
+ },
+ "BLIND01@30": {
+  "baseline": [
+   {
+    "unit": "U1",
+    "target": 0,
+    "cells": [
+     0,
+     5,
+     69
+    ],
+    "arrive_step": 0,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U2",
+    "target": 250,
+    "cells": [
+     250,
+     60,
+     441,
+     117,
+     181
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U3",
+    "target": 3917,
+    "cells": [
+     3917,
+     3787,
+     4046,
+     3724,
+     3856
+    ],
+    "arrive_step": 2,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U4",
+    "target": 3321,
+    "cells": [
+     3321,
+     3448,
+     3063,
+     3133,
+     3381,
+     2999
+    ],
+    "arrive_step": 2,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U5",
+    "target": 101,
+    "cells": [
+     101,
+     40,
+     98,
+     424
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U6",
+    "target": 2633,
+    "cells": [
+     2633,
+     2569,
+     2760,
+     2442,
+     2572,
+     2637,
+     2701,
+     2317
+    ],
+    "arrive_step": 2,
+    "why": "nearest hot reading"
+   }
+  ],
+  "ai": [
+   {
+    "unit": "U4",
+    "target": 2658,
+    "cells": [
+     2658,
+     2657,
+     2595,
+     2722,
+     2721,
+     2723
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 74%, P(burning now) 26%, fuel 1.00, arrives in 30 min"
+   },
+   {
+    "unit": "U1",
+    "target": 1550,
+    "cells": [
+     1550,
+     1615,
+     1679,
+     1549,
+     1421,
+     1678,
+     1485,
+     1614
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 58%, P(burning now) 17%, fuel 0.81, arrives in 30 min"
+   },
+   {
+    "unit": "U6",
+    "target": 2965,
+    "cells": [
+     2965,
+     2964,
+     2901,
+     2902,
+     2900,
+     2770,
+     2771,
+     2839,
+     2963
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 66%, P(burning now) 34%, fuel 0.96, arrives in 30 min"
+   },
+   {
+    "unit": "U2",
+    "target": 1578,
+    "cells": [
+     1578,
+     1705,
+     1449,
+     1641,
+     1577,
+     1450,
+     1384,
+     1513,
+     1512,
+     1448
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 70%, P(burning now) 30%, fuel 0.82, arrives in 30 min"
+   },
+   {
+    "unit": "U3",
+    "target": 2707,
+    "cells": [
+     2707,
+     2706,
+     2641,
+     2773,
+     2709,
+     2642,
+     2836,
+     2576,
+     2774,
+     2834,
+     2837,
+     2835
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 64%, P(burning now) 20%, fuel 0.95, arrives in 30 min"
+   },
+   {
+    "unit": "U5",
+    "target": 1187,
+    "cells": [
+     1252,
+     1187,
+     1317,
+     1316,
+     1058,
+     1122,
+     1121,
+     1315,
+     1123,
+     1250,
+     1185,
+     1251,
+     1057,
+     1190
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 58%, P(burning now) 22%, fuel 0.85, arrives in 30 min"
+   }
+  ],
+  "expected_new_60": {
+   "no_action": 337.335,
+   "baseline": 335.41,
+   "ai": 326.515
+  }
+ },
+ "BLIND01@42": {
+  "baseline": [
+   {
+    "unit": "U1",
+    "target": 256,
+    "cells": [
+     256,
+     448,
+     0,
+     512,
+     5,
+     577
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U2",
+    "target": 637,
+    "cells": [
+     637,
+     508,
+     441,
+     697,
+     504,
+     696,
+     760,
+     954,
+     959
+    ],
+    "arrive_step": 2,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U3",
+    "target": 3017,
+    "cells": [
+     3017,
+     2954,
+     2826,
+     2760,
+     3013,
+     3205,
+     2700,
+     2701,
+     3204
+    ],
+    "arrive_step": 3,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U4",
+    "target": 3837,
+    "cells": [
+     3837,
+     3835,
+     4025,
+     3518
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U5",
+    "target": 666,
+    "cells": [
+     666,
+     604,
+     792,
+     727,
+     733,
+     797,
+     861,
+     606,
+     798,
+     926,
+     725,
+     853,
+     927
+    ],
+    "arrive_step": 2,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U6",
+    "target": 1732,
+    "cells": [
+     1732,
+     1731,
+     1730,
+     1794,
+     1540,
+     1927,
+     1473,
+     1728,
+     1409
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   }
+  ],
+  "ai": [
+   {
+    "unit": "U4",
+    "target": 3053,
+    "cells": [
+     3053,
+     3179,
+     2923,
+     2925,
+     3051,
+     3115
+    ],
+    "arrive_step": 2,
+    "why": "P(burns within 60 min) 72%, P(burning now) 28%, fuel 0.99, arrives in 20 min"
+   },
+   {
+    "unit": "U1",
+    "target": 857,
+    "cells": [
+     857,
+     731,
+     921,
+     920,
+     855,
+     923,
+     859,
+     919
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 36%, P(burning now) 24%, fuel 0.98, arrives in 30 min"
+   },
+   {
+    "unit": "U6",
+    "target": 3343,
+    "cells": [
+     3343,
+     3279,
+     3150,
+     3215,
+     3214,
+     3408,
+     3344,
+     3216,
+     3280
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 59%, P(burning now) 34%, fuel 0.96, arrives in 30 min"
+   },
+   {
+    "unit": "U2",
+    "target": 1393,
+    "cells": [
+     1393,
+     1392,
+     1458,
+     1200,
+     1520,
+     1198,
+     1263,
+     1327,
+     1391,
+     1521
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 71%, P(burning now) 29%, fuel 0.96, arrives in 30 min"
+   },
+   {
+    "unit": "U3",
+    "target": 3413,
+    "cells": [
+     3478,
+     3413,
+     3414,
+     3351,
+     3412,
+     3543,
+     3218,
+     3542,
+     3287,
+     3477,
+     3219,
+     3284
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 42%, P(burning now) 36%, fuel 0.99, arrives in 30 min"
+   },
+   {
+    "unit": "U5",
+    "target": 1135,
+    "cells": [
+     1135,
+     1197,
+     1262,
+     1134,
+     1068,
+     1260,
+     1071,
+     1069,
+     1133,
+     1196,
+     1326,
+     1261,
+     1132,
+     1007
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 68%, P(burning now) 28%, fuel 0.93, arrives in 30 min"
+   }
+  ],
+  "expected_new_60": {
+   "no_action": 475.955,
+   "baseline": 471.67,
+   "ai": 466.065
+  }
+ },
+ "BLIND01@54": {
+  "baseline": [
+   {
+    "unit": "U1",
+    "target": 65,
+    "cells": [
+     65,
+     0,
+     256,
+     5,
+     6,
+     385
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U2",
+    "target": 633,
+    "cells": [
+     633,
+     696,
+     697,
+     504,
+     760,
+     438,
+     441,
+     508,
+     758,
+     375
+    ],
+    "arrive_step": 2,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U3",
+    "target": 3401,
+    "cells": [
+     3401,
+     3404,
+     3149,
+     3205,
+     3461,
+     3589,
+     3204,
+     3396
+    ],
+    "arrive_step": 2,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U4",
+    "target": 3190,
+    "cells": [
+     3190,
+     3125,
+     3191,
+     3063,
+     3188,
+     3252
+    ],
+    "arrive_step": 2,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U5",
+    "target": 93,
+    "cells": [
+     93,
+     223,
+     283,
+     25,
+     153,
+     349,
+     98,
+     415
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U6",
+    "target": 1926,
+    "cells": [
+     1926,
+     1927,
+     1731,
+     1732,
+     1730,
+     1794,
+     1994,
+     1609,
+     1931
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   }
+  ],
+  "ai": [
+   {
+    "unit": "U4",
+    "target": 3445,
+    "cells": [
+     3445,
+     3446,
+     3381,
+     3510,
+     3509,
+     3316
+    ],
+    "arrive_step": 1,
+    "why": "P(burns within 60 min) 50%, P(burning now) 39%, fuel 0.95, arrives in 10 min"
+   },
+   {
+    "unit": "U1",
+    "target": 410,
+    "cells": [
+     410,
+     476,
+     409,
+     345,
+     474,
+     408,
+     412,
+     411
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 57%, P(burning now) 22%, fuel 0.99, arrives in 30 min"
+   },
+   {
+    "unit": "U6",
+    "target": 2885,
+    "cells": [
+     2885,
+     2821,
+     2823,
+     2950,
+     2759,
+     2757,
+     2949,
+     2758,
+     2887
+    ],
+    "arrive_step": 2,
+    "why": "P(burns within 60 min) 60%, P(burning now) 21%, fuel 0.99, arrives in 20 min"
+   },
+   {
+    "unit": "U2",
+    "target": 491,
+    "cells": [
+     491,
+     492,
+     490,
+     554,
+     617,
+     556,
+     619,
+     555,
+     429,
+     363
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 51%, P(burning now) 24%, fuel 0.76, arrives in 30 min"
+   },
+   {
+    "unit": "U3",
+    "target": 3726,
+    "cells": [
+     3726,
+     3724,
+     3790,
+     3789,
+     3723,
+     3659,
+     3791,
+     3663,
+     3728,
+     3531,
+     3727,
+     3665
+    ],
+    "arrive_step": 2,
+    "why": "P(burns within 60 min) 51%, P(burning now) 40%, fuel 0.94, arrives in 20 min"
+   },
+   {
+    "unit": "U5",
+    "target": 418,
+    "cells": [
+     418,
+     287,
+     354,
+     417,
+     420,
+     419,
+     290,
+     356,
+     292,
+     355,
+     289,
+     352,
+     421,
+     288
+    ],
+    "arrive_step": 1,
+    "why": "P(burns within 60 min) 49%, P(burning now) 29%, fuel 0.88, arrives in 10 min"
+   }
+  ],
+  "expected_new_60": {
+   "no_action": 395.98,
+   "baseline": 384.685,
+   "ai": 384.91
+  }
+ },
+ "BLIND01@66": {
+  "baseline": [
+   {
+    "unit": "U1",
+    "target": 716,
+    "cells": [
+     716,
+     717,
+     589,
+     782,
+     842,
+     845,
+     846,
+     906
+    ],
+    "arrive_step": 2,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U2",
+    "target": 187,
+    "cells": [
+     187,
+     55,
+     375,
+     441,
+     443,
+     438,
+     508
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U3",
+    "target": 3463,
+    "cells": [
+     3463,
+     3335,
+     3461,
+     3589,
+     3338,
+     3396,
+     3466,
+     3204,
+     3205,
+     3211,
+     3659,
+     3719
+    ],
+    "arrive_step": 2,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U4",
+    "target": 3702,
+    "cells": [
+     3702,
+     3573,
+     3577,
+     3442,
+     3444,
+     3448
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U5",
+    "target": 347,
+    "cells": [
+     347,
+     283,
+     476,
+     153,
+     540,
+     541,
+     542,
+     223,
+     279,
+     415,
+     600,
+     604,
+     606,
+     22
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U6",
+    "target": 1857,
+    "cells": [
+     1857,
+     1793,
+     1794,
+     1858,
+     1728,
+     1730,
+     1731,
+     1987,
+     1732
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   }
+  ],
+  "ai": [
+   {
+    "unit": "U4",
+    "target": 4024,
+    "cells": [
+     4024,
+     3894,
+     4086,
+     3960,
+     3959,
+     3961
+    ],
+    "arrive_step": 1,
+    "why": "P(burns within 60 min) 47%, P(burning now) 18%, fuel 0.87, arrives in 10 min"
+   },
+   {
+    "unit": "U1",
+    "target": 521,
+    "cells": [
+     458,
+     395,
+     521,
+     648,
+     522,
+     393,
+     459,
+     394
+    ],
+    "arrive_step": 1,
+    "why": "P(burns within 60 min) 68%, P(burning now) 16%, fuel 0.91, arrives in 10 min"
+   },
+   {
+    "unit": "U6",
+    "target": 2433,
+    "cells": [
+     2433,
+     2241,
+     2369,
+     2242,
+     2560,
+     2497,
+     2305,
+     2561,
+     2434
+    ],
+    "arrive_step": 1,
+    "why": "P(burns within 60 min) 35%, P(burning now) 35%, fuel 0.92, arrives in 10 min"
+   },
+   {
+    "unit": "U2",
+    "target": 562,
+    "cells": [
+     562,
+     368,
+     367,
+     496,
+     434,
+     497,
+     433,
+     373,
+     500,
+     563
+    ],
+    "arrive_step": 2,
+    "why": "P(burns within 60 min) 47%, P(burning now) 22%, fuel 0.93, arrives in 20 min"
+   },
+   {
+    "unit": "U3",
+    "target": 3911,
+    "cells": [
+     3911,
+     3975,
+     3780,
+     3845,
+     3718,
+     3782,
+     3973,
+     3974,
+     3910,
+     3912,
+     3716,
+     4040
+    ],
+    "arrive_step": 1,
+    "why": "P(burns within 60 min) 58%, P(burning now) 30%, fuel 0.75, arrives in 10 min"
+   },
+   {
+    "unit": "U5",
+    "target": 92,
+    "cells": [
+     92,
+     153,
+     154,
+     152,
+     156,
+     90,
+     155,
+     220,
+     26,
+     89,
+     280,
+     216,
+     218,
+     157
+    ],
+    "arrive_step": 1,
+    "why": "P(burns within 60 min) 79%, P(burning now) 19%, fuel 0.91, arrives in 10 min"
+   }
+  ],
+  "expected_new_60": {
+   "no_action": 195.13,
+   "baseline": 189.775,
+   "ai": 185.995
+  }
+ },
+ "BLIND02@18": {
+  "baseline": [
+   {
+    "unit": "U1",
+    "target": 714,
+    "cells": [
+     714,
+     588,
+     841,
+     717,
+     971,
+     1035
+    ],
+    "arrive_step": 2,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U2",
+    "target": 377,
+    "cells": [
+     377,
+     249,
+     631,
+     696
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U3",
+    "target": 3202,
+    "cells": [
+     3202,
+     2951,
+     3079
+    ],
+    "arrive_step": 2,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U4",
+    "target": 3705,
+    "cells": [
+     3705,
+     3899,
+     3637,
+     3701
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U5",
+    "target": 161,
+    "cells": [
+     161,
+     93,
+     358,
+     483
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U6",
+    "target": 1857,
+    "cells": [
+     1857,
+     1792,
+     1795,
+     1669,
+     1925,
+     2114
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   }
+  ],
+  "ai": [
+   {
+    "unit": "U4",
+    "target": 1637,
+    "cells": [
+     1637,
+     1701,
+     1571,
+     1636,
+     1508,
+     1638
+    ],
+    "arrive_step": 4,
+    "why": "P(burns within 60 min) 72%, P(burning now) 6%, fuel 0.81, arrives in 40 min"
+   },
+   {
+    "unit": "U1",
+    "target": 1557,
+    "cells": [
+     1557,
+     1621,
+     1555,
+     1620,
+     1622,
+     1684,
+     1556,
+     1686
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 58%, P(burning now) 30%, fuel 0.97, arrives in 30 min"
+   },
+   {
+    "unit": "U6",
+    "target": 2068,
+    "cells": [
+     2068,
+     2196,
+     2134,
+     1940,
+     2004,
+     2132,
+     1939,
+     2006,
+     1942
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 67%, P(burning now) 10%, fuel 0.90, arrives in 30 min"
+   },
+   {
+    "unit": "U2",
+    "target": 2139,
+    "cells": [
+     2329,
+     2007,
+     2264,
+     2266,
+     2331,
+     2328,
+     2265,
+     2267,
+     2202,
+     1943
+    ],
+    "arrive_step": 5,
+    "why": "P(burns within 60 min) 0%, P(burning now) 82%, fuel 0.96, arrives in 50 min"
+   },
+   {
+    "unit": "U3",
+    "target": 2389,
+    "cells": [
+     2262,
+     2389,
+     2263,
+     2199,
+     2390,
+     2392,
+     2388,
+     2387,
+     2324,
+     2325,
+     2260,
+     2197
+    ],
+    "arrive_step": 4,
+    "why": "P(burns within 60 min) 76%, P(burning now) 4%, fuel 0.64, arrives in 40 min"
+   },
+   {
+    "unit": "U5",
+    "target": 1372,
+    "cells": [
+     1372,
+     1433,
+     1434,
+     1438,
+     1373,
+     1246,
+     1435,
+     1244,
+     1501,
+     1374,
+     1437,
+     1369,
+     1371,
+     1503
+    ],
+    "arrive_step": 4,
+    "why": "P(burns within 60 min) 42%, P(burning now) 36%, fuel 0.94, arrives in 40 min"
+   }
+  ],
+  "expected_new_60": {
+   "no_action": 185.795,
+   "baseline": 185.785,
+   "ai": 174.895
+  }
+ },
+ "BLIND02@30": {
+  "baseline": [
+   {
+    "unit": "U1",
+    "target": 65,
+    "cells": [
+     65,
+     257
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U2",
+    "target": 881,
+    "cells": [
+     881,
+     1007,
+     1010,
+     624,
+     626,
+     813,
+     1013,
+     1134,
+     876,
+     1196
+    ],
+    "arrive_step": 2,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U3",
+    "target": 3653,
+    "cells": [
+     3653,
+     3587,
+     3651,
+     3585
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U4",
+    "target": 3382,
+    "cells": [
+     3382,
+     3321,
+     3379,
+     3443,
+     3576,
+     3123
+    ],
+    "arrive_step": 2,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U5",
+    "target": 605,
+    "cells": [
+     605,
+     540,
+     667,
+     733,
+     792,
+     923
+    ],
+    "arrive_step": 2,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U6",
+    "target": 2373,
+    "cells": [
+     2373,
+     2114,
+     2377,
+     2057
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   }
+  ],
+  "ai": [
+   {
+    "unit": "U4",
+    "target": 2658,
+    "cells": [
+     2658,
+     2721,
+     2657,
+     2595,
+     2593,
+     2722
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 64%, P(burning now) 16%, fuel 1.00, arrives in 30 min"
+   },
+   {
+    "unit": "U1",
+    "target": 1104,
+    "cells": [
+     1104,
+     1168,
+     1232,
+     1230,
+     1234,
+     1167,
+     1039,
+     1170
+    ],
+    "arrive_step": 2,
+    "why": "P(burns within 60 min) 65%, P(burning now) 6%, fuel 0.99, arrives in 20 min"
+   },
+   {
+    "unit": "U6",
+    "target": 1614,
+    "cells": [
+     1614,
+     1615,
+     1550,
+     1551,
+     1486,
+     1488,
+     1487,
+     1743,
+     1744
+    ],
+    "arrive_step": 2,
+    "why": "P(burns within 60 min) 65%, P(burning now) 15%, fuel 0.73, arrives in 20 min"
+   },
+   {
+    "unit": "U2",
+    "target": 1323,
+    "cells": [
+     1323,
+     1388,
+     1387,
+     1452,
+     1257,
+     1385,
+     1451,
+     1259,
+     1260,
+     1450
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 61%, P(burning now) 39%, fuel 0.98, arrives in 30 min"
+   },
+   {
+    "unit": "U3",
+    "target": 2847,
+    "cells": [
+     2845,
+     2847,
+     2846,
+     2716,
+     2781,
+     2784,
+     2718,
+     2719,
+     2720,
+     2655,
+     2782,
+     2909
+    ],
+    "arrive_step": 5,
+    "why": "P(burns within 60 min) 35%, P(burning now) 57%, fuel 0.93, arrives in 50 min"
+   },
+   {
+    "unit": "U5",
+    "target": 996,
+    "cells": [
+     996,
+     1125,
+     1061,
+     1063,
+     999,
+     1062,
+     997,
+     993,
+     998,
+     1126,
+     932,
+     931,
+     866,
+     1127
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 78%, P(burning now) 18%, fuel 0.91, arrives in 30 min"
+   }
+  ],
+  "expected_new_60": {
+   "no_action": 342.23,
+   "baseline": 335.93,
+   "ai": 330.945
+  }
+ },
+ "BLIND02@42": {
+  "baseline": [
+   {
+    "unit": "U1",
+    "target": 197,
+    "cells": [
+     197,
+     72,
+     257,
+     515
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U2",
+    "target": 633,
+    "cells": [
+     633,
+     696,
+     631,
+     694,
+     827,
+     886,
+     890,
+     892,
+     692,
+     702
+    ],
+    "arrive_step": 2,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U3",
+    "target": 3339,
+    "cells": [
+     3339,
+     3212,
+     3150,
+     3079,
+     3083,
+     3087,
+     3279,
+     3407,
+     3016,
+     3017,
+     3018,
+     3280
+    ],
+    "arrive_step": 2,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U4",
+    "target": 3185,
+    "cells": [
+     3185,
+     3121,
+     3249,
+     3055,
+     3057,
+     3123
+    ],
+    "arrive_step": 2,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U5",
+    "target": 353,
+    "cells": [
+     353,
+     226,
+     483,
+     605,
+     609,
+     612,
+     613,
+     358,
+     540,
+     668,
+     671
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U6",
+    "target": 1926,
+    "cells": [
+     1926,
+     1925,
+     1795,
+     1987,
+     2057,
+     1669,
+     2114,
+     1675,
+     1931
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   }
+  ],
+  "ai": [
+   {
+    "unit": "U4",
+    "target": 2918,
+    "cells": [
+     2918,
+     2920,
+     2919,
+     2856,
+     2980,
+     2855
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 35%, P(burning now) 60%, fuel 0.96, arrives in 30 min"
+   },
+   {
+    "unit": "U1",
+    "target": 721,
+    "cells": [
+     721,
+     595,
+     657,
+     592,
+     593,
+     847,
+     591,
+     594
+    ],
+    "arrive_step": 2,
+    "why": "P(burns within 60 min) 45%, P(burning now) 28%, fuel 0.95, arrives in 20 min"
+   },
+   {
+    "unit": "U6",
+    "target": 589,
+    "cells": [
+     589,
+     590,
+     716,
+     653,
+     463,
+     654,
+     719,
+     718,
+     652
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 56%, P(burning now) 6%, fuel 1.00, arrives in 30 min"
+   },
+   {
+    "unit": "U2",
+    "target": 1076,
+    "cells": [
+     1076,
+     947,
+     882,
+     1139,
+     884,
+     1075,
+     948,
+     881,
+     1011,
+     1203
+    ],
+    "arrive_step": 2,
+    "why": "P(burns within 60 min) 65%, P(burning now) 33%, fuel 0.93, arrives in 20 min"
+   },
+   {
+    "unit": "U3",
+    "target": 2965,
+    "cells": [
+     2965,
+     2964,
+     2837,
+     2901,
+     2963,
+     2900,
+     2902,
+     2773,
+     3092,
+     2836,
+     2903,
+     2770
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 28%, P(burning now) 37%, fuel 0.96, arrives in 30 min"
+   },
+   {
+    "unit": "U5",
+    "target": 492,
+    "cells": [
+     429,
+     492,
+     621,
+     491,
+     556,
+     490,
+     619,
+     364,
+     555,
+     622,
+     554,
+     620,
+     493,
+     427
+    ],
+    "arrive_step": 2,
+    "why": "P(burns within 60 min) 47%, P(burning now) 53%, fuel 1.00, arrives in 20 min"
+   }
+  ],
+  "expected_new_60": {
+   "no_action": 439.305,
+   "baseline": 428.675,
+   "ai": 426.975
+  }
+ },
+ "BLIND02@54": {
+  "baseline": [
+   {
+    "unit": "U1",
+    "target": 321,
+    "cells": [
+     321,
+     257,
+     515,
+     197,
+     642
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U2",
+    "target": 693,
+    "cells": [
+     693,
+     694,
+     631,
+     820,
+     562,
+     626,
+     690,
+     696,
+     883,
+     884
+    ],
+    "arrive_step": 2,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U3",
+    "target": 3905,
+    "cells": [
+     3905,
+     3587
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U4",
+    "target": 3965,
+    "cells": [
+     3965,
+     4091
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U5",
+    "target": 159,
+    "cells": [
+     159,
+     32,
+     93,
+     226,
+     349,
+     353,
+     411,
+     475,
+     481,
+     482,
+     483
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U6",
+    "target": 2113,
+    "cells": [
+     2113,
+     2114,
+     1987,
+     1857,
+     1925,
+     1792,
+     1794,
+     1795,
+     1926
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   }
+  ],
+  "ai": [
+   {
+    "unit": "U4",
+    "target": 3314,
+    "cells": [
+     3314,
+     3249,
+     3376,
+     3248,
+     3313,
+     3185
+    ],
+    "arrive_step": 2,
+    "why": "P(burns within 60 min) 64%, P(burning now) 26%, fuel 0.97, arrives in 20 min"
+   },
+   {
+    "unit": "U1",
+    "target": 397,
+    "cells": [
+     397,
+     395,
+     396,
+     331,
+     459,
+     525,
+     462,
+     267
+    ],
+    "arrive_step": 2,
+    "why": "P(burns within 60 min) 61%, P(burning now) 23%, fuel 0.90, arrives in 20 min"
+   },
+   {
+    "unit": "U6",
+    "target": 2889,
+    "cells": [
+     2889,
+     2823,
+     2887,
+     2888,
+     2952,
+     2890,
+     3019,
+     2953,
+     2759
+    ],
+    "arrive_step": 2,
+    "why": "P(burns within 60 min) 74%, P(burning now) 26%, fuel 0.85, arrives in 20 min"
+   },
+   {
+    "unit": "U2",
+    "target": 1020,
+    "cells": [
+     1020,
+     956,
+     954,
+     1146,
+     1083,
+     1084,
+     955,
+     1019,
+     1148,
+     890
+    ],
+    "arrive_step": 2,
+    "why": "P(burns within 60 min) 48%, P(burning now) 42%, fuel 0.97, arrives in 20 min"
+   },
+   {
+    "unit": "U3",
+    "target": 3469,
+    "cells": [
+     3408,
+     3471,
+     3469,
+     3536,
+     3343,
+     3277,
+     3344,
+     3406,
+     3407,
+     3472,
+     3405,
+     3278
+    ],
+    "arrive_step": 2,
+    "why": "P(burns within 60 min) 64%, P(burning now) 20%, fuel 0.99, arrives in 20 min"
+   },
+   {
+    "unit": "U5",
+    "target": 157,
+    "cells": [
+     157,
+     155,
+     220,
+     283,
+     92,
+     154,
+     282,
+     153,
+     219,
+     27,
+     160,
+     152,
+     217,
+     90
+    ],
+    "arrive_step": 1,
+    "why": "P(burns within 60 min) 15%, P(burning now) 63%, fuel 0.85, arrives in 10 min"
+   }
+  ],
+  "expected_new_60": {
+   "no_action": 459.095,
+   "baseline": 452.11,
+   "ai": 447.725
+  }
+ },
+ "BLIND02@66": {
+  "baseline": [
+   {
+    "unit": "U1",
+    "target": 7,
+    "cells": [
+     7,
+     72,
+     197,
+     265,
+     76
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U2",
+    "target": 822,
+    "cells": [
+     822,
+     696,
+     884,
+     948,
+     949,
+     633,
+     883,
+     889,
+     1012,
+     562
+    ],
+    "arrive_step": 2,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U3",
+    "target": 3840,
+    "cells": [
+     3840,
+     3777,
+     3587
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U4",
+    "target": 3774,
+    "cells": [
+     3774,
+     3516,
+     4089,
+     4091
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U5",
+    "target": 166,
+    "cells": [
+     166,
+     103,
+     38,
+     40,
+     294,
+     297,
+     358,
+     170,
+     226,
+     298,
+     43,
+     171,
+     289,
+     481
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   },
+   {
+    "unit": "U6",
+    "target": 1921,
+    "cells": [
+     1921,
+     1857,
+     1792,
+     1794,
+     1795,
+     2114,
+     2115,
+     1666,
+     1925
+    ],
+    "arrive_step": 1,
+    "why": "nearest hot reading"
+   }
+  ],
+  "ai": [
+   {
+    "unit": "U4",
+    "target": 3893,
+    "cells": [
+     3956,
+     3893,
+     3894,
+     3767,
+     3830,
+     3763
+    ],
+    "arrive_step": 1,
+    "why": "P(burns within 60 min) 58%, P(burning now) 22%, fuel 0.84, arrives in 10 min"
+   },
+   {
+    "unit": "U1",
+    "target": 326,
+    "cells": [
+     326,
+     391,
+     454,
+     199,
+     453,
+     390,
+     325,
+     389
+    ],
+    "arrive_step": 1,
+    "why": "P(burns within 60 min) 61%, P(burning now) 30%, fuel 0.79, arrives in 10 min"
+   },
+   {
+    "unit": "U6",
+    "target": 3525,
+    "cells": [
+     3525,
+     3588,
+     3526,
+     3460,
+     3395,
+     3653,
+     3524,
+     3397,
+     3527
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 52%, P(burning now) 48%, fuel 0.85, arrives in 30 min"
+   },
+   {
+    "unit": "U2",
+    "target": 570,
+    "cells": [
+     570,
+     697,
+     636,
+     700,
+     506,
+     442,
+     634,
+     508,
+     507,
+     568
+    ],
+    "arrive_step": 1,
+    "why": "P(burns within 60 min) 31%, P(burning now) 31%, fuel 0.93, arrives in 10 min"
+   },
+   {
+    "unit": "U3",
+    "target": 3783,
+    "cells": [
+     3783,
+     3782,
+     3911,
+     3847,
+     3593,
+     3718,
+     3720,
+     3910,
+     3717,
+     3654,
+     3592,
+     3912
+    ],
+    "arrive_step": 1,
+    "why": "P(burns within 60 min) 51%, P(burning now) 31%, fuel 0.91, arrives in 10 min"
+   },
+   {
+    "unit": "U5",
+    "target": 146,
+    "cells": [
+     146,
+     80,
+     147,
+     148,
+     81,
+     85,
+     78,
+     84,
+     211,
+     82,
+     150,
+     18,
+     142,
+     208
+    ],
+    "arrive_step": 3,
+    "why": "P(burns within 60 min) 41%, P(burning now) 55%, fuel 0.56, arrives in 30 min"
+   }
+  ],
+  "expected_new_60": {
+   "no_action": 192.6,
+   "baseline": 186.57,
+   "ai": 181.195
+  }
+ }
+}

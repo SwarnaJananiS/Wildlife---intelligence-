@@ -1,0 +1,296 @@
+{
+ "sources": {
+  "DRONE_A": {
+   "reliability_auc": 0.887,
+   "drift_by_checkpoint": {
+    "18": {
+     "auc_burning": null,
+     "mean_unburnt": 0.203
+    },
+    "30": {
+     "auc_burning": 0.925,
+     "mean_unburnt": 0.204
+    },
+    "42": {
+     "auc_burning": 0.96,
+     "mean_unburnt": 0.196
+    },
+    "54": {
+     "auc_burning": 0.786,
+     "mean_unburnt": 0.205
+    },
+    "66": {
+     "auc_burning": 0.829,
+     "mean_unburnt": 0.142
+    }
+   },
+   "packets_per_hour": {
+    "BLIND01": [
+     391,
+     381,
+     398,
+     227,
+     238,
+     229,
+     295,
+     391,
+     386,
+     398,
+     398,
+     373,
+     126
+    ],
+    "BLIND02": [
+     390,
+     385,
+     388,
+     236,
+     252,
+     252,
+     283,
+     382,
+     390,
+     398,
+     396,
+     376,
+     128
+    ],
+    "CAL01": [
+     394,
+     389,
+     393,
+     235,
+     221,
+     248,
+     298,
+     390,
+     386,
+     382,
+     385,
+     383,
+     124
+    ]
+   },
+   "median_latency_steps": 2.0
+  },
+  "DRONE_B": {
+   "reliability_auc": 0.916,
+   "drift_by_checkpoint": {
+    "18": {
+     "auc_burning": 0.94,
+     "mean_unburnt": 0.172
+    },
+    "30": {
+     "auc_burning": 0.826,
+     "mean_unburnt": 0.285
+    },
+    "42": {
+     "auc_burning": 0.996,
+     "mean_unburnt": 0.372
+    },
+    "54": {
+     "auc_burning": 0.984,
+     "mean_unburnt": 0.223
+    },
+    "66": {
+     "auc_burning": 0.944,
+     "mean_unburnt": 0.186
+    }
+   },
+   "packets_per_hour": {
+    "BLIND01": [
+     375,
+     404,
+     382,
+     397,
+     383,
+     384,
+     333,
+     220,
+     216,
+     214,
+     339,
+     390,
+     128
+    ],
+    "BLIND02": [
+     385,
+     390,
+     385,
+     384,
+     391,
+     388,
+     329,
+     230,
+     211,
+     222,
+     326,
+     383,
+     128
+    ],
+    "CAL01": [
+     378,
+     396,
+     392,
+     378,
+     372,
+     395,
+     341,
+     233,
+     237,
+     236,
+     328,
+     397,
+     133
+    ]
+   },
+   "median_latency_steps": 2.0
+  },
+  "GROUND_A": {
+   "reliability_auc": 0.949,
+   "drift_by_checkpoint": {
+    "18": {
+     "auc_burning": 0.987,
+     "mean_unburnt": 0.17
+    },
+    "30": {
+     "auc_burning": 0.956,
+     "mean_unburnt": 0.206
+    },
+    "42": {
+     "auc_burning": 0.944,
+     "mean_unburnt": 0.123
+    },
+    "54": {
+     "auc_burning": 0.95,
+     "mean_unburnt": 0.198
+    },
+    "66": {
+     "auc_burning": 0.913,
+     "mean_unburnt": 0.287
+    }
+   },
+   "packets_per_hour": {
+    "BLIND01": [
+     478,
+     457,
+     479,
+     473,
+     478,
+     463,
+     482,
+     475,
+     464,
+     474,
+     467,
+     462,
+     79
+    ],
+    "BLIND02": [
+     485,
+     470,
+     479,
+     477,
+     472,
+     471,
+     482,
+     468,
+     467,
+     480,
+     469,
+     466,
+     74
+    ],
+    "CAL01": [
+     480,
+     468,
+     476,
+     484,
+     463,
+     475,
+     467,
+     469,
+     464,
+     486,
+     476,
+     481,
+     80
+    ]
+   },
+   "median_latency_steps": 2.0
+  },
+  "SAT_A": {
+   "reliability_auc": 0.911,
+   "drift_by_checkpoint": {
+    "18": {
+     "auc_burning": 0.981,
+     "mean_unburnt": 0.188
+    },
+    "30": {
+     "auc_burning": 0.942,
+     "mean_unburnt": 0.191
+    },
+    "42": {
+     "auc_burning": 0.875,
+     "mean_unburnt": 0.209
+    },
+    "54": {
+     "auc_burning": 0.946,
+     "mean_unburnt": 0.202
+    },
+    "66": {
+     "auc_burning": 0.845,
+     "mean_unburnt": 0.235
+    }
+   },
+   "packets_per_hour": {
+    "BLIND01": [
+     402,
+     394,
+     392,
+     392,
+     124,
+     109,
+     272,
+     391,
+     396,
+     395,
+     406,
+     388,
+     202
+    ],
+    "BLIND02": [
+     387,
+     394,
+     395,
+     401,
+     126,
+     113,
+     260,
+     388,
+     396,
+     404,
+     408,
+     383,
+     198
+    ],
+    "CAL01": [
+     390,
+     400,
+     397,
+     379,
+     93,
+     123,
+     260,
+     399,
+     382,
+     388,
+     397,
+     384,
+     191
+    ]
+   },
+   "median_latency_steps": 2.0
+  }
+ }
+}

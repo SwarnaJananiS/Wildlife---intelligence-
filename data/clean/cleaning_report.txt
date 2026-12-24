@@ -1,0 +1,7 @@
+OFFICIAL CORE TERRAIN: data/blackout/clean/terrain.csv, 4096 cells (cleaned by blackout/clean.py; see its report)
+  land cover: {'forest': 1870, 'grass': 1015, 'shrub': 1005, 'rock': 206} (rock cannot burn)
+  official weather: 64 stations x 24 hours; wind 4.5-8.5 m/s from 71-117 deg, 17-27 C, humidity 44-48%
+  firefighting units (official): U1 9.0 cells/step cap 8 cooldown 3 steps, U2 8.0 cells/step cap 10 cooldown 4 steps, U3 7.0 cells/step cap 12 cooldown 4 steps, U4 10.0 cells/step cap 6 cooldown 2 steps, U5 6.0 cells/step cap 14 cooldown 5 steps, U6 8.5 cells/step cap 9 cooldown 4 steps
+PRACTICE WEATHER / FIRE HISTORY: skipped (official core data: spread learned from historical_transitions.csv)
+SIM WEATHER: official hourly station weather, interpolated to 10-minute steps (24 h from 10:00)
+SIM WEATHER: 145 ten-minute steps, filled 0 gaps

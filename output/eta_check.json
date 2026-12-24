@@ -1,0 +1,8 @@
+{
+  "factor": 0.118,
+  "median_error": 0.444,
+  "arrived_earlier_than_warned": 9,
+  "cases": 82,
+  "reached_within_1h": 9,
+  "warned_in_time": 8
+}

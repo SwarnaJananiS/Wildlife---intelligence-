@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Fireline — Wildfire Simulation &amp; Containment</title>
+<style>
+  :root {
+    --bg:#0a0908; --bg2:#100e0c; --panel:#15120f; --panel2:#1b1713; --line:#2a231c; --line2:#3a3027;
+    --text:#f3ece4; --dim:#a8998a; --faint:#6f6356;
+    --fire:#ff6a1a; --fire2:#ffb347; --good:#3ddc97; --blue:#4aa8ff; --red:#ff4d4d;
+    --r:14px;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:radial-gradient(1200px 500px at 15% -10%, #2a1408 0%, transparent 60%), radial-gradient(900px 400px at 100% 0%, #10261c 0%, transparent 55%), var(--bg);
+         color:var(--text); font:14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif; }
+  a { color:var(--blue); text-decoration:none; } a:hover { text-decoration:underline; }
+
+  /* ---------- top bar ---------- */
+  .topbar { position:sticky; top:0; z-index:10; display:flex; align-items:center; gap:18px; padding:12px 28px;
+            background:rgba(10,9,8,.82); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; letter-spacing:.3px; }
+  .brand .logo { width:30px; height:30px; border-radius:9px; display:grid; place-items:center; font-size:17px;
+                 background:linear-gradient(135deg, var(--fire), #c2185b); box-shadow:0 0 20px #ff6a1a55; }
+  .brand span { color:var(--fire); }
+  .nav { display:flex; gap:6px; margin-left:auto; }
+  .nav a { padding:7px 14px; border-radius:999px; color:var(--dim); font-weight:600; font-size:13px; border:1px solid transparent; }
+  .nav a.on { color:var(--text); background:var(--panel2); border-color:var(--line2); }
+  .nav a:hover { color:var(--text); text-decoration:none; }
+
+  /* ---------- hero ---------- */
+  .hero { padding:26px 28px 6px; display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:24px; align-items:end; }
+  @media (max-width:1000px) { .hero { grid-template-columns:1fr; } }
+  .hero h1 { margin:0 0 6px; font-size:30px; line-height:1.15; letter-spacing:-.4px; }
+  .hero h1 em { font-style:normal; background:linear-gradient(90deg, var(--fire), var(--fire2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hero p.sub { margin:0; color:var(--dim); max-width:640px; }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; margin-top:12px; }
+  .chip { font-size:11.5px; padding:4px 10px; border-radius:999px; border:1px solid var(--line2); color:var(--dim); background:var(--panel); }
+  .kpis { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .kpi { background:linear-gradient(180deg, var(--panel2), var(--panel)); border:1px solid var(--line); border-radius:var(--r); padding:12px 14px; }
+  .kpi .v { font-size:26px; font-weight:800; letter-spacing:-.5px; font-variant-numeric:tabular-nums; }
+  .kpi .v.good { color:var(--good); } .kpi .v.fire { color:var(--fire2); }
+  .kpi .l { font-size:11.5px; color:var(--dim); line-height:1.3; }
+  .kpi button { margin-top:6px; }
+
+  /* ---------- layout ---------- */
+  main { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:18px; padding:18px 28px 28px; }
+  @media (max-width:1000px) { main { grid-template-columns:1fr; } }
+  .maps { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:700px) { .maps { grid-template-columns:1fr; } }
+  .wide { grid-column:1 / -1; }
+  .card { background:linear-gradient(180deg, var(--panel2), var(--panel)); border:1px solid var(--line); border-radius:var(--r); padding:14px 16px;
+          box-shadow:0 1px 0 #ffffff08 inset, 0 10px 30px #0006; }
+  .card h2 { margin:0 0 10px; font-size:12px; text-transform:uppercase; letter-spacing:1.2px; color:var(--dim); font-weight:700; display:flex; align-items:center; gap:8px; }
+  .card h2 b { color:var(--text); }
+  aside .card + .card { margin-top:14px; }
+
+  /* map cards */
+  .side { display:flex; align-items:center; gap:8px; margin:0 0 10px; }
+  .badge { font-size:11px; font-weight:800; letter-spacing:1px; padding:3px 9px; border-radius:999px; }
+  .badge.base { color:var(--fire2); background:#ff6a1a1f; border:1px solid #ff6a1a55; }
+  .badge.ai { color:var(--good); background:#3ddc971a; border:1px solid #3ddc9755; }
+  .side .what { color:var(--dim); font-size:12.5px; }
+  canvas.map { width:100%; aspect-ratio:1; image-rendering:pixelated; border-radius:10px; cursor:crosshair; display:block; box-shadow:0 0 0 1px var(--line2); }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:10px; }
+  .stat { background:var(--bg2); border:1px solid var(--line); border-radius:10px; padding:8px 10px; }
+  .stat .v { font-size:20px; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-.3px; }
+  .stat .l { font-size:11px; color:var(--dim); }
+
+  /* controls */
+  .controls label { display:block; margin:10px 0 3px; color:var(--dim); font-size:12px; }
+  .controls label b { color:var(--text); }
+  input[type=range] { width:100%; accent-color:var(--fire); }
+  input[type=checkbox] { accent-color:var(--fire); }
+  .row { display:flex; gap:8px; flex-wrap:wrap; }
+  button { background:var(--panel2); color:var(--text); border:1px solid var(--line2); border-radius:10px; padding:8px 14px; font:inherit; font-weight:600; cursor:pointer; transition:transform .05s, background .15s; }
+  button:hover { background:#2a221b; } button:active { transform:translateY(1px); }
+  button.primary { background:linear-gradient(135deg, var(--fire), #ff3d3d); border:0; color:#1a0904; box-shadow:0 6px 20px #ff6a1a40; }
+  button.primary:hover { filter:brightness(1.08); }
+  select { background:var(--bg2); color:var(--text); border:1px solid var(--line2); border-radius:10px; padding:7px 9px; font:inherit; width:100%; }
+  .clock { font-size:28px; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-.5px; }
+  .wind { color:var(--dim); font-size:12px; }
+  .group { margin-top:14px; padding-top:10px; border-top:1px dashed var(--line2); }
+  .group .gt { font-size:11px; color:var(--faint); text-transform:uppercase; letter-spacing:1.2px; font-weight:700; }
+
+  /* tables, bars, notes */
+  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+  td, th { padding:7px 8px; border-bottom:1px solid var(--line); text-align:right; }
+  td:first-child, th:first-child { text-align:left; }
+  tr:last-child td { border-bottom:0; }
+  th { color:var(--dim); font-weight:600; font-size:11.5px; text-transform:uppercase; letter-spacing:.6px; }
+  .better { color:var(--good); font-weight:800; }
+  .bar { height:8px; background:linear-gradient(90deg, var(--fire), var(--fire2)); border-radius:4px; }
+  .fi { display:grid; grid-template-columns:120px 1fr 40px; gap:8px; align-items:center; font-size:12px; margin:5px 0; color:var(--dim); }
+  .note { color:var(--dim); font-size:12px; }
+  canvas#chart { width:100%; height:170px; display:block; }
+  .why { font-size:12.5px; margin:6px 0; padding:8px 10px; background:var(--bg2); border-radius:10px; border:1px solid var(--line); border-left:3px solid var(--good); }
+  .why b { color:var(--text); }
+  .why.base { border-left-color:var(--fire); color:var(--dim); }
+  .warn td { font-size:12.5px; }
+  .tag { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:800; }
+  .t-burn { background:#5a1010; color:#ffb0b0; } .t-evac { background:var(--red); color:#fff; }
+  .t-prep { background:#7a5200; color:#ffd98a; } .t-safe { background:#12382a; color:#8fe3b8; }
+  .legend { display:flex; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--dim); margin-top:14px; }
+  .legend span { background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:4px 10px; }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
+  #batchTable .better { font-size:15px; }
+  #tip { position:fixed; pointer-events:none; background:#0b0a09ee; border:1px solid var(--line2); border-radius:10px; padding:8px 10px; font-size:12px; display:none; z-index:20; max-width:260px; box-shadow:0 10px 30px #000a; }
+  footer { padding:10px 28px 30px; color:var(--faint); font-size:12px; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><div class="logo">🔥</div>The <span>Fireline</span></div>
+  <nav class="nav"><a class="on" href="index.html">Simulator</a><a href="blackout.html">🕵️ The Blackout</a></nav>
+</div>
+<header class="hero">
+  <div>
+    <h1>Predict the fire. <em>Send the right crews.</em></h1>
+    <p class="sub">Wildfire simulation &amp; containment intelligence · 64×64 grid · 100 m cells · 10-minute steps · runs offline</p>
+    <div class="chips" id="chips"><span class="chip">🧠 ML spread model</span><span class="chip">🔥 Physics + ML simulation</span><span class="chip">🚒 Multi-unit AI dispatch</span><span class="chip">📡 Offline, in the browser</span></div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><div class="v fire" id="kpiAuc">—</div><div class="l" id="kpiAucL">ML model accuracy (ROC-AUC)</div></div>
+    <div class="kpi"><div class="v" id="kpiUnits">—</div><div class="l" id="kpiUnitsL">firefighting units</div></div>
+    <div class="kpi"><div class="v good" id="kpiGain">?</div><div class="l" id="kpiGainL">less forest burned (30-fire test)</div><button class="primary" id="kpiRun" style="padding:5px 10px;font-size:12px">▶ Run test</button></div>
+  </div>
+</header>
+<main>
+  <section>
+    <div class="maps">
+      <div class="card"><div class="side"><span class="badge base">BASELINE</span><span class="what">units go to the nearest fire</span></div><canvas class="map" id="mapA" width="512" height="512"></canvas><div class="stats" id="statsA"></div></div>
+      <div class="card"><div class="side"><span class="badge ai">AI-OPTIMISED</span><span class="what">units target the highest-risk fire front</span></div><canvas class="map" id="mapB" width="512" height="512"></canvas><div class="stats" id="statsB"></div></div>
+      <div class="card wide" id="fair"><h2>🧪 Fair test · 30 different fires, same conditions for both sides</h2>
+        <div class="row" style="align-items:center"><button class="primary" id="batch">▶ Test 30 fires</button> <span class="note" id="batchNote">One fire can be lucky or unlucky. This runs 30 fires with the current settings and shows the averages.</span></div>
+        <table id="batchTable" style="margin-top:10px"></table></div>
+      <div class="card wide">
+        <h2>⚖️ This fire · same fire, same weather, same random seed</h2>
+        <table id="compare"></table>
+      </div>
+      <div class="card"><h2>🧠 Why the AI did that · live decisions</h2><div id="why"></div></div>
+      <div class="card"><h2>🚨 Early warning · when fire reaches people</h2><table class="warn" id="warn"></table>
+        <p class="note" id="warnNote"></p></div>
+      <div class="card wide"><h2>📈 Burned area over time (ha)</h2><canvas id="chart" width="1000" height="170"></canvas></div>
+    </div>
+    <div class="legend">
+      <span><i style="background:#ffd23f"></i>Burning (new)</span><span><i style="background:#ff4a1a"></i>Burning</span>
+      <span><i style="background:#2b1d17"></i>Burnt</span><span><i style="background:#4aa8ff"></i>Extinguished / wetted</span>
+      <span><i style="background:#6e6c70"></i>Rock / water</span><span><i style="background:#fff;border-radius:50%"></i>Unit</span><span><i style="background:#e3262f"></i>Unit base (H)</span>
+      <span><i style="background:#c03bd6"></i>Forecast: may burn in next hour</span>
+      <span><i style="background:transparent;border:2px dashed #fff"></i>AI staging point</span>
+    </div>
+  </section>
+
+  <aside class="controls">
+    <div class="card">
+      <div class="clock" id="clock">11:00</div>
+      <div class="wind" id="windNow"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="primary" id="play">▶ Play</button><button id="stepBtn">+10 min</button><button id="reset">Reset</button>
+      </div>
+      <label>Speed</label><input type="range" id="speed" min="1" max="20" value="6">
+      <p class="note">💡 Click either map to start a new fire there.</p>
+    </div>
+    <div class="card">
+      <h2>⚙️ Scenario</h2>
+      <label>Firefighting units: <b id="unitsV">4</b></label><input type="range" id="units" min="1" max="8" value="4">
+      <label>Fire intensity: <b id="spreadV">0.60</b></label><input type="range" id="spread" min="0.35" max="0.9" step="0.05" value="0.6">
+      <label>Random seed: <b id="seedV">7</b></label><input type="range" id="seed" min="1" max="50" value="7">
+      <label>Fire station location</label>
+      <select id="station"><option value="default" id="stDefault">Old station (corner)</option><option value="ai">📍 AI-placed station (best spot)</option></select>
+      <p class="note" id="stationNote"></p>
+      <div class="group"><div class="gt">Weather</div>
+        <select id="scenario" style="margin-top:6px"></select>
+        <p class="note" id="scenarioNote"></p>
+        <label><input type="checkbox" id="windOn"> Override wind (test adaptability)</label>
+        <label>Wind speed: <b id="wsV">8</b> m/s</label><input type="range" id="ws" min="0" max="20" value="8">
+        <label>Wind from: <b id="wdV">270</b>°</label><input type="range" id="wd" min="0" max="355" step="5" value="270">
+      </div>
+      <div class="group"><div class="gt">Map</div>
+        <select id="layer" style="margin-top:6px"><option value="terrain">Terrain &amp; vegetation</option><option value="risk">ML ignition risk</option></select>
+        <label><input type="checkbox" id="fc" checked> Show ML 1-hour spread forecast</label>
+        <label><input type="checkbox" id="embers" checked> Flying embers (sparks jump downwind)</label>
+      </div>
+    </div>
+    <div class="card">
+      <h2>ML model 1 · where fires start</h2>
+      <div id="model"></div>
+    </div>
+    <div class="card">
+      <h2>ML model 2 · how fire spreads</h2>
+      <div id="spreadModel"></div>
+    </div>
+  </aside>
+</main>
+<footer>The Fireline · OotyHacks 2026 · Mission 01 · everything runs locally in your browser (no internet needed).</footer>
+
+<script src="data.js"></script>
+<script src="spread_model.js"></script>
+<script src="sim.js"></script>
+<script>
+(function () {
+  const D = FIRE_DATA, N = D.N, $ = id => document.getElementById(id);
+  const ctxA = $("mapA").getContext("2d"), ctxB = $("mapB").getContext("2d");
+  const CS = 512 / N;
+  let ignition = [D.core ? [31, 32] : D.real ? [12, 50] : [20, 22]], A, B, histA, histB, playing = false, timer = null, fcA = null, fcB = null;
+
+  // ---------- static background layers (drawn once) ----------
+  function makeLayer(kind) {
+    const c = document.createElement("canvas"); c.width = c.height = N;
+    const g = c.getContext("2d"), img = g.createImageData(N, N);
+    let emin = Infinity, emax = -Infinity;
+    for (const e of D.elevation) { emin = Math.min(emin, e); emax = Math.max(emax, e); }
+    for (let i = 0; i < N * N; i++) {
+      const x = i % N, y = (i / N) | 0;
+      let r, gg, b;
+      if (D.water[i] && D.core) { r = 110; gg = 108; b = 112; }                 // official data: rock (cannot burn)
+      else if (D.water[i]) { r = 47; gg = 111; b = 176; }
+      else if (kind === "risk" || kind === "drisk") {
+        const v = kind === "risk" ? D.risk[i] : D.datasetRisk[i];
+        r = 40 + 215 * v; gg = 40 + 120 * (1 - Math.abs(v - 0.5) * 2) * (v < 0.5 ? 1 : 0.6); b = 60 * (1 - v);
+      } else {
+        // hillshade from elevation (light from the north-west) + vegetation colour
+        const e = D.elevation[i], ex = D.elevation[y * N + Math.min(N - 1, x + 1)] - D.elevation[y * N + Math.max(0, x - 1)];
+        const ey = D.elevation[Math.min(N - 1, y + 1) * N + x] - D.elevation[Math.max(0, y - 1) * N + x];
+        const shade = Math.max(0.55, Math.min(1.25, 1 - (ex + ey) / 120));
+        const v = D.vegetation[i], h = (e - emin) / (emax - emin);
+        r = (70 + 60 * (1 - v) + 40 * h) * shade; gg = (90 + 70 * v) * shade; b = (50 + 20 * h) * shade;
+        const ft = D.fuelType ? D.fuelType[i] : 3;
+        if (ft === 5) { r = 150 * shade; gg = 140 * shade; b = 135 * shade; }          // built-up: grey
+        else if (ft === 4) { r = 185 * shade; gg = 160 * shade; b = 95 * shade; }      // cropland / farms: tan
+        else if (ft === 6) { r = 200 * shade; gg = 185 * shade; b = 160 * shade; }     // bare ground
+      }
+      img.data.set([r, gg, b, 255], i * 4);
+    }
+    g.putImageData(img, 0, 0);
+    return c;
+  }
+  const layers = { terrain: makeLayer("terrain"), risk: makeLayer("risk") };
+  if (D.datasetRisk) {
+    layers.drisk = makeLayer("drisk");
+    $("layer").insertAdjacentHTML("beforeend", `<option value="drisk">Dataset risk score (team file)</option>`);
+  }
+  if (!D.model.metrics || !Object.keys(D.model.metrics).length)
+    $("layer").querySelector('option[value="risk"]').textContent = "Risk map (dataset score until fire records arrive)";
+
+  function opts(strategy) {
+    const base = $("station").value === "ai" ? FireSim.bestStation(D) : (D.defaultBase || FireSim.DEFAULTS.base);
+    return { strategy, ignition, units: +$("units").value, baseSpread: +$("spread").value, seed: +$("seed").value,
+             spotting: $("embers").checked, base,
+             aiStaging: D.core && ($("station").value === "ai" || ($("station").value === "aiside" && strategy === "optimised")) };
+  }
+  function windOverride() { return $("windOn").checked ? { speed: +$("ws").value, dir: +$("wd").value } : null; }
+
+  function reset() {
+    A = FireSim.create(D, opts("baseline")); B = FireSim.create(D, opts("optimised"));
+    A.windOverride = B.windOverride = windOverride();
+    histA = [FireSim.metrics(A).burnedHa]; histB = [FireSim.metrics(B).burnedHa];
+    updateForecast(); draw();
+  }
+  function updateForecast() {
+    if ($("fc").checked) {
+      // official data: the spread model IS the real-data ML model, so the forecast runs it forward
+      fcA = D.core ? FireSim.forecast(A, 6, 12) : FireSim.mlForecast(A, SPREAD_MODEL, 6, 12);
+      fcB = D.core ? FireSim.forecast(B, 6, 12) : FireSim.mlForecast(B, SPREAD_MODEL, 6, 12);
+    } else fcA = fcB = null;
+  }
+
+  function drawMap(ctx, sim, fc) {
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(layers[$("layer").value], 0, 0, 512, 512);
+    for (let i = 0; i < N * N; i++) {
+      const s = sim.state[i]; if (D.water[i]) continue;
+      const x = (i % N) * CS, y = ((i / N) | 0) * CS;
+      if (s === FireSim.BURNING) ctx.fillStyle = sim.timer[i] >= 4 ? "#ffd23f" : "#ff4a1a";
+      else if (s === FireSim.BURNT) ctx.fillStyle = sim.ever[i] ? "#2b1d17" : null;
+      else if (s === FireSim.SAFE) ctx.fillStyle = "#4aa8ff";
+      else if (fc && fc[i] > 0.15) ctx.fillStyle = `rgba(192,59,214,${Math.min(0.75, fc[i])})`;
+      else continue;
+      if (ctx.fillStyle) ctx.fillRect(x, y, CS, CS);
+    }
+    // NASA FIRMS fire detections (real past fires), if loaded
+    if (D.fireHits && $("layer").value !== "terrain") {
+      ctx.fillStyle = "#ffffff";
+      for (let i = 0; i < N * N; i++) if (D.fireHits[i]) {
+        ctx.beginPath(); ctx.arc((i % N + 0.5) * CS, (((i / N) | 0) + 0.5) * CS, CS * 0.45, 0, 7); ctx.fill();
+      }
+    }
+    // places to protect
+    const info = FireSim.assetInfo(D), icon = { town: "🏙️", village: "🏠", school: "🏫", tea_estate: "🍃" };
+    info.assets.forEach((a, k) => {
+      ctx.strokeStyle = sim.assetHit[k] ? "#ff3030" : "#ffe14d"; ctx.lineWidth = 2;
+      ctx.beginPath();
+      let top = null;
+      for (const c of a.cells) {                     // draw only the outer edges of the area
+        const x = c % N, y = (c / N) | 0, X = x * CS, Y = y * CS;
+        if (!top || y < top[1] || (y === top[1] && x < top[0])) top = [x, y];
+        if (info.of[c - N] !== k || y === 0) { ctx.moveTo(X, Y); ctx.lineTo(X + CS, Y); }
+        if (info.of[c + N] !== k || y === N - 1) { ctx.moveTo(X, Y + CS); ctx.lineTo(X + CS, Y + CS); }
+        if (x === 0 || info.of[c - 1] !== k) { ctx.moveTo(X, Y); ctx.lineTo(X, Y + CS); }
+        if (x === N - 1 || info.of[c + 1] !== k) { ctx.moveTo(X + CS, Y); ctx.lineTo(X + CS, Y + CS); }
+      }
+      ctx.stroke();
+      ctx.font = `${CS * 1.6}px system-ui`; ctx.textAlign = "left"; ctx.textBaseline = "bottom";
+      ctx.fillText(icon[a.type] || "📍", top[0] * CS, top[1] * CS - 1);
+    });
+    // flying embers this step
+    ctx.strokeStyle = "#ff9a3c"; ctx.lineWidth = 2;
+    for (const [i, j] of sim.embers) {
+      const ax = (i % N + 0.5) * CS, ay = (((i / N) | 0) + 0.5) * CS, bx2 = (j % N + 0.5) * CS, by2 = (((j / N) | 0) + 0.5) * CS;
+      ctx.beginPath(); ctx.moveTo(ax, ay); ctx.quadraticCurveTo((ax + bx2) / 2, Math.min(ay, by2) - 20, bx2, by2); ctx.stroke();
+    }
+    // AI-suggested station (shown as a dashed marker when the old station is in use)
+    const bs = FireSim.bestStation(D);
+    if (D.core) {
+      if (!sim.o.aiStaging) for (const [x, y] of FireSim.bestStations(D, D.unitSpecs.length)) {
+        ctx.strokeStyle = "#ffffff"; ctx.setLineDash([3, 3]); ctx.lineWidth = 1.5;
+        ctx.strokeRect(x * CS - 3, y * CS - 3, CS + 6, CS + 6); ctx.setLineDash([]);
+      }
+    } else if (bs[0] !== sim.o.base[0] || bs[1] !== sim.o.base[1]) {
+      ctx.strokeStyle = "#ffffff"; ctx.setLineDash([3, 3]); ctx.lineWidth = 2;
+      ctx.strokeRect(bs[0] * CS - 2, bs[1] * CS - 2, CS * 2 + 4, CS * 2 + 4); ctx.setLineDash([]);
+      ctx.fillStyle = "#fff"; ctx.font = `bold ${CS * 1.1}px system-ui`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("📍", (bs[0] + 1) * CS, (bs[1] + 1) * CS);
+    }
+    // units
+    for (const u of sim.units) {
+      const cx = (u.x + 0.5) * CS, cy = (u.y + 0.5) * CS;
+      if (u.target != null && u.mode === "ready") {
+        ctx.strokeStyle = "rgba(255,255,255,.45)"; ctx.setLineDash([4, 4]); ctx.beginPath();
+        ctx.moveTo(cx, cy); ctx.lineTo((u.target % N + 0.5) * CS, (((u.target / N) | 0) + 0.5) * CS); ctx.stroke(); ctx.setLineDash([]);
+      }
+      ctx.fillStyle = u.mode === "ready" ? "#ffffff" : "#9aa4b1";
+      ctx.beginPath(); ctx.arc(cx, cy, CS * 0.9, 0, 7); ctx.fill();
+      ctx.fillStyle = "#111"; ctx.font = `bold ${CS * 1.2}px system-ui`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(u.name ? u.name.slice(1) : u.id + 1, cx, cy + 1);
+    }
+    // fire station(s): each official unit has its own base
+    const homes = D.core && sim.units.length ? sim.units.map(u => u.home) : [sim.o.base];
+    for (const [bx, by] of homes) {
+      const sz = D.core ? 1 : 2;
+      ctx.fillStyle = "#e3262f"; ctx.fillRect(bx * CS - 2, by * CS - 2, CS * sz + 4, CS * sz + 4);
+      ctx.fillStyle = "#fff"; ctx.font = `bold ${CS * 1.1}px system-ui`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("H", (bx + sz / 2) * CS, (by + sz / 2) * CS + 1);
+    }
+    // wind arrow
+    const w = sim.windOverride || { speed: D.weather.wind_speed[Math.min(sim.step, 144)], dir: D.weather.wind_direction[Math.min(sim.step, 144)] };
+    const a = (w.dir + 180) * Math.PI / 180, ax = 470, ay = 40, L = 10 + w.speed * 1.5;
+    ctx.save(); ctx.translate(ax, ay); ctx.rotate(a);
+    ctx.strokeStyle = "#fff"; ctx.fillStyle = "#fff"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(0, L); ctx.lineTo(0, -L); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, -L - 6); ctx.lineTo(-7, -L + 4); ctx.lineTo(7, -L + 4); ctx.fill(); ctx.restore();
+  }
+
+  function stats(el, m) {
+    el.innerHTML = [
+      [m.burnedHa, "ha burned"], [m.burningNow, "cells burning"],
+      [m.containMin != null ? fmtMin(m.containMin) : "—", "contained in"], [m.travelKm.toFixed(1), "km travelled"],
+    ].map(([v, l]) => `<div class="stat"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
+  }
+  function fmtMin(m) { return m >= 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${m}m`; }
+
+  function compare(a, b) {
+    const rows = [
+      ["Burned area (ha)", a.burnedHa, b.burnedHa],
+      ["Containment time (min)", a.containMin ?? a.elapsedMin, b.containMin ?? b.elapsedMin, !(a.contained && b.contained)],
+      ["Water loads used", a.waterLoads, b.waterLoads],
+      ["Unit travel (km)", a.travelKm, b.travelKm],
+      ["Peak fire front (cells)", a.peakFront, b.peakFront],
+      ["Places reached by fire", a.assetsLost, b.assetsLost],
+      ["Built-up land burned (ha)", a.builtBurnedHa, b.builtBurnedHa],
+    ];
+    $("compare").innerHTML = "<tr><th>Metric</th><th>Baseline</th><th>Optimised</th><th>Change</th></tr>" + rows.map(([l, x, y, running]) => {
+      const pct = x > 0 ? ((x - y) / x * 100) : 0;
+      const cls = pct > 0 ? "better" : "";
+      const txt = running ? "running…" : x === 0 && y === 0 ? "—" : Math.abs(pct) < 0.5 ? "same" : (pct >= 0 ? `${pct.toFixed(0)}% lower` : `${(-pct).toFixed(0)}% higher`);
+      return `<tr><td>${l}</td><td>${typeof x === "number" ? +x.toFixed(1) : x}</td><td>${typeof y === "number" ? +y.toFixed(1) : y}</td><td class="${running ? "" : cls}">${txt}</td></tr>`;
+    }).join("");
+  }
+
+  function chart() {
+    const c = $("chart"), g = c.getContext("2d"), W = c.width, H = c.height, P = 30;
+    g.clearRect(0, 0, W, H);
+    const max = Math.max(10, ...histA, ...histB), len = Math.max(histA.length, 24);
+    g.strokeStyle = "#2b241d"; g.fillStyle = "#a39686"; g.font = "12px system-ui"; g.lineWidth = 1;
+    for (let k = 0; k <= 4; k++) { const y = H - P + (-(H - P - 10) * k / 4); g.beginPath(); g.moveTo(P, y); g.lineTo(W, y); g.stroke(); g.fillText(Math.round(max * k / 4), 0, y + 4); }
+    const line = (h, col) => { g.strokeStyle = col; g.lineWidth = 2.5; g.beginPath();
+      h.forEach((v, k) => { const x = P + (W - P - 10) * k / (len - 1), y = H - P - (H - P - 10) * v / max; k ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); };
+    line(histA, "#ff6a1a"); line(histB, "#4cc38a");
+    g.fillStyle = "#ff6a1a"; g.fillText("■ Baseline", P + 10, 14); g.fillStyle = "#4cc38a"; g.fillText("■ Optimised", P + 100, 14);
+  }
+
+  function whyPanel() {
+    const row = (u, base) => `<div class="why${base ? " base" : ""}"><b>${base ? "Baseline" : "AI"} truck ${u.id + 1}</b> → ${u.reason}</div>`;
+    $("why").innerHTML = B.units.map(u => row(u, false)).join("") +
+      `<p class="note">Baseline trucks, for comparison:</p>` + A.units.map(u => row(u, true)).join("");
+  }
+  function warnPanel() {
+    if (D.core && !(D.assets || []).length) {
+      $("warn").innerHTML = "<tr><td>The official dataset has no settlements, so there is nothing to warn yet. With the real Ooty map (FIRELINE_MAP=ooty) this panel warns Ooty town and 4 settlements.</td></tr>";
+      return;
+    }
+    const ea = FireSim.assetETA(A), eb = FireSim.assetETA(B), icon = { town: "🏙️", village: "🏠", school: "🏫", tea_estate: "🍃" };
+    const tag = e => e.burned ? `<span class="tag t-burn">🔥 FIRE REACHED</span>`
+      : e.etaMin == null ? `<span class="tag t-safe">safe</span>`
+      : e.etaMin <= 60 ? `<span class="tag t-evac">EVACUATE · ~${e.etaMin} min</span>`
+      : e.etaMin <= 180 ? `<span class="tag t-prep">prepare · ~${fmtMin(e.etaMin)}</span>`
+      : `<span class="tag t-safe">~${fmtMin(e.etaMin)}</span>`;
+    $("warn").innerHTML = "<tr><th>Place</th><th>Baseline</th><th>AI-optimised</th></tr>" +
+      eb.map((e, k) => `<tr><td>${icon[e.type] || ""} ${e.name}</td><td>${tag(ea[k])}</td><td>${tag(e)}</td></tr>`).join("");
+  }
+
+  function draw() {
+    drawMap(ctxA, A, fcA); drawMap(ctxB, B, fcB);
+    const ma = FireSim.metrics(A), mb = FireSim.metrics(B);
+    stats($("statsA"), ma); stats($("statsB"), mb); compare(ma, mb); chart(); whyPanel(); warnPanel();
+    const s = Math.min(A.step, D.times.length - 1);
+    $("clock").textContent = D.times[s].slice(11) + `  ·  +${fmtMin(A.t * 10)}`;
+    const w = A.windOverride || { speed: D.weather.wind_speed[s], dir: D.weather.wind_direction[s] };
+    $("windNow").textContent = `Wind ${w.speed.toFixed(1)} m/s from ${w.dir}° · ${D.weather.temperature[s]}°C · humidity ${D.weather.humidity[s]}%`;
+  }
+
+  function tick() {
+    const done = (A.contained || A.t >= A.o.maxSteps) && (B.contained || B.t >= B.o.maxSteps);
+    if (done) { pause(); return; }
+    A.windOverride = B.windOverride = windOverride();
+    FireSim.step(A); FireSim.step(B);
+    histA.push(FireSim.metrics(A).burnedHa); histB.push(FireSim.metrics(B).burnedHa);
+    if (A.t % 2 === 0) updateForecast();
+    draw();
+  }
+  function play() { playing = true; $("play").textContent = "⏸ Pause"; timer = setInterval(tick, 1000 / +$("speed").value); }
+  function pause() { playing = false; $("play").textContent = "▶ Play"; clearInterval(timer); }
+
+  $("play").onclick = () => (playing ? pause() : play());
+  $("stepBtn").onclick = () => { pause(); tick(); };
+  $("reset").onclick = () => { pause(); reset(); };
+  $("speed").oninput = () => { if (playing) { pause(); play(); } };
+  for (const [id, out] of [["units", "unitsV"], ["spread", "spreadV"], ["seed", "seedV"]])
+    $(id).oninput = () => { $(out).textContent = (+$(id).value).toFixed(id === "spread" ? 2 : 0); pause(); reset(); };
+  for (const [id, out] of [["ws", "wsV"], ["wd", "wdV"]]) $(id).oninput = () => { $(out).textContent = $(id).value; if (!playing) { A.windOverride = B.windOverride = windOverride(); updateForecast(); draw(); } };
+  $("windOn").onchange = () => { A.windOverride = B.windOverride = windOverride(); updateForecast(); draw(); };
+  $("layer").onchange = draw;
+  $("fc").onchange = () => { updateForecast(); draw(); };
+  $("embers").onchange = () => { pause(); reset(); };
+  $("station").onchange = () => { pause(); reset(); };
+  const bsXY = FireSim.bestStation(D);
+  const EC = D.etaCheck;
+  $("warnNote").textContent = EC
+    ? `Estimated from the fastest fire path, with a cautious calibration measured on 80 fires. On 80 different test fires, fire came sooner than warned in ${EC.arrived_earlier_than_warned} of ${EC.cases} cases; ${EC.warned_in_time} of the ${EC.reached_within_1h} places the fire reached within 1 hour had a warning of 90 minutes or less.`
+    : "Estimated from the fastest fire path.";
+  // weather scenarios (observed from the dataset, or the assumed dry-season stress test)
+  for (const [k, v] of Object.entries(D.scenarios || { observed: { label: "Observed weather", weather: D.weather } }))
+    $("scenario").insertAdjacentHTML("beforeend", `<option value="${k}">${v.label}</option>`);
+  if (D.scenarios && D.scenarios.dry) $("scenario").value = "dry";
+  const scenarioNote = () => { $("scenarioNote").textContent = $("scenario").value === "dry"
+      ? "Assumed hot, dry, windy afternoon (not observed), so the strategies have a real fire to fight."
+      : D.real ? "Real snapshot from the dataset: humid (75%) and calm, so most fires die out by themselves." : ""; };
+  const applyScenario = () => { if (D.scenarios) D.weather = D.scenarios[$("scenario").value].weather; scenarioNote(); };
+  $("scenario").onchange = () => { applyScenario(); pause(); reset(); };
+  applyScenario();
+  if (D.defaultBase) $("stDefault").textContent = "Town station (assumed at town centre)";
+  if (D.core) {
+    $("stDefault").textContent = "Both sides: official start cells (resources.csv)";
+    $("station").querySelector('option[value="ai"]').textContent = "Both sides: 📍 AI staging points";
+    $("station").insertAdjacentHTML("afterbegin", `<option value="aiside">Full AI system: AI side also chooses where units wait</option>`);
+    $("station").value = "aiside";
+    $("units").disabled = true; $("unitsV").textContent = "6 official units (U1–U6)";
+    $("embers").checked = false;                  // the official spread records contain no ember jumps
+    document.querySelector(".hero .sub").textContent = "Wildfire simulation & containment intelligence · OFFICIAL Mission 01 core datasets · 64×64 grid · 100 m cells · 10-minute steps · runs offline";
+    $("fc").parentElement.lastChild.textContent = " Show 1-hour spread forecast (real-data model)";
+  }
+  if (D.real) document.querySelector(".hero .sub").textContent =
+    `Wildfire simulation & containment intelligence · real 64×64 grid of Ooty (${D.meta.center[0].toFixed(2)}°N, ${D.meta.center[1].toFixed(2)}°E) · 100 m cells · 10-minute steps · runs offline`;
+  $("stationNote").textContent = D.core
+    ? "Full AI system (default): the baseline keeps the official start cells (corners and edges); the AI side also decides where the 6 units wait (dashed squares: shortest risk-weighted drive to every cell). Choose 'Both sides' to compare the targeting alone."
+    : `AI picked cell (${bsXY[0]}, ${bsXY[1]}): the spot with the shortest drive to high-risk forest and villages.`;
+
+  // hover: what is this square?
+  const tip = document.createElement("div"); tip.id = "tip"; document.body.appendChild(tip);
+  const FUEL_NAME = D.core
+    ? ["Rock (cannot burn)", "Grass", "Shrub", "Forest", "Cropland", "Built-up", "Rock (cannot burn)", "Wetland"]
+    : D.real
+    ? ["Water body", "Grassland", "Shrubland", "Tree cover (shola forest / plantation)", "Cropland / tea & vegetable farms", "Built-up area", "Bare / sparse ground", "Wetland"]
+    : ["Stream", "Montane grassland", "Eucalyptus plantation", "Shola forest", "Cropland", "Built-up", "Bare", "Wetland"];
+  const STATE_NAME = ["unburnt", "🔥 burning", "burnt", "💧 extinguished / wetted"];
+  for (const id of ["mapA", "mapB"]) {
+    const el = $(id), sim = () => (id === "mapA" ? A : B);
+    el.onmousemove = e => {
+      const r = el.getBoundingClientRect();
+      const x = Math.floor((e.clientX - r.left) / r.width * N), y = Math.floor((e.clientY - r.top) / r.height * N), i = y * N + x;
+      if (x < 0 || y < 0 || x >= N || y >= N) return;
+      const a = FireSim.assetInfo(D).of[i];
+      const offId = D.flipY ? (N - 1 - y) * N + x : i;
+      tip.innerHTML = `<b>${a >= 0 ? D.assets[a].name : FUEL_NAME[D.fuelType[i]]}</b>${D.core ? ` · C${String(offId).padStart(4, "0")}` : ""}<br>` +
+        (a >= 0 ? `${FUEL_NAME[D.fuelType[i]]}<br>` : "") +
+        `Elevation ${Math.round(D.elevation[i])} m · slope ${D.slope[i].toFixed(0)}°<br>` +
+        `Vegetation ${(D.vegetation[i] * 100).toFixed(0)}% · moisture ${(D.moisture[i] * 100).toFixed(0)}%<br>` +
+        `ML ignition risk <b>${(D.risk[i] * 100).toFixed(0)}%</b><br>Now: ${D.water[i] ? "water" : STATE_NAME[sim().state[i]]}` +
+        (D.lat ? `<br><span style="color:#a39686">${D.lat[i].toFixed(4)}°N, ${D.lon[i].toFixed(4)}°E · row ${y}, col ${x}</span>` : "");
+      tip.style.display = "block"; tip.style.left = (e.clientX + 14) + "px"; tip.style.top = (e.clientY + 14) + "px";
+    };
+    el.onmouseleave = () => { tip.style.display = "none"; };
+  }
+  for (const id of ["mapA", "mapB"]) $(id).onclick = e => {
+    const r = e.target.getBoundingClientRect();
+    const x = Math.floor((e.clientX - r.left) / r.width * N), y = Math.floor((e.clientY - r.top) / r.height * N);
+    if (D.water[y * N + x]) return;
+    ignition = [[x, y]]; pause(); reset();
+  };
+
+  // model card
+  const M = D.model;
+  const hasPR = Object.values(M.metrics).some(v => v.pr_auc != null);
+  const cols = D.core ? [["ROC-AUC", "roc_auc"], ["Brier", "brier"], ["Accuracy", "accuracy"]]
+    : hasPR ? [["ROC-AUC", "roc_auc"], ["PR-AUC", "pr_auc"]] : [["ROC-AUC", "roc_auc"], ["Recall", "recall"], ["F1", "f1"]];
+  const note = D.core
+    ? `<p class="note">Trained on ${M.train_rows.toLocaleString()} real burning→neighbour transitions from 120 past fires (official core data). Scored with grouped cross-validation: whole past fires held out. The fire simulator uses this model directly. What drives spread:</p>`
+    : !Object.keys(M.metrics).length
+    ? `<p class="note">⏳ Waiting for NASA FIRMS fire records. Until then the risk map uses the team's dataset risk score. Drop the FIRMS CSV in <code>data/raw/</code> and run <code>bash run_all.sh</code> to train this model on real fires.</p>`
+    : hasPR ? `<p class="note">Trained on ${M.detections} real NASA VIIRS fire detections (white dots on the risk layers). Scored with spatial cross-validation: whole 1.6 km blocks held out. The dataset risk score is shown for comparison. What drives fire risk:</p>`
+    : `<p class="note">Tested on ${M.test_rows} records from days the model never saw. What drives fire risk:</p>`;
+  $("model").innerHTML = (Object.keys(M.metrics).length ?
+    `<table><tr><th>Model</th>${cols.map(c => `<th>${c[0]}</th>`).join("")}</tr>` +
+    Object.entries(M.metrics).map(([k, v]) => `<tr><td>${k === M.best_model ? "<b>" + k + " ✓</b>" : k}</td>${cols.map(c => `<td>${v[c[1]] ?? "—"}</td>`).join("")}</tr>`).join("") +
+    `</table>` : "") + note +
+    (M.feature_importance || []).slice(0, 6).map(([f, v]) => `<div class="fi"><span>${f.replace(/_/g, " ")}</span><div class="bar" style="width:${v / M.feature_importance[0][1] * 100}%"></div><span>${(v * 100).toFixed(0)}%</span></div>`).join("");
+
+  const SM = SPREAD_MODEL;
+  if (D.core) {
+    document.querySelector("#model").previousElementSibling.textContent = "ML model 1 · fire spread from real records";
+    document.querySelector("#spreadModel").previousElementSibling.textContent = "ML model 2 · 1-hour spread forecast";
+    $("spreadModel").innerHTML = `<p class="note">The purple forecast runs the real-data spread model forward 6 steps, 12 times from the current fire, and shows how often each cell burns. Weather: official hourly station data. Units: the 6 official units with their own speed, capacity and cooldown.</p>` +
+      `<p class="note">Map layer "ML ignition risk" = each cell's susceptibility: its average chance of catching fire from a burning neighbour (no wind), from the same model.</p>`;
+  } else
+  $("spreadModel").innerHTML =
+    `<table><tr><th>Model</th><th>ROC-AUC</th><th>Accuracy</th></tr>` +
+    Object.entries(SM.metrics).map(([k, v]) => `<tr><td>${k === SM.exported ? "<b>" + k + " ✓</b>" : k}</td><td>${v.roc_auc}</td><td>${v.accuracy}</td></tr>`).join("") +
+    `</table><p class="note">Predicts which cells catch fire in the next 10 minutes; repeated 6 times for the purple 1-hour forecast. Tested on ${SM.testFires} fires it never saw. What drives spread:</p>` +
+    SM.importance.slice(0, 5).map(([f, v]) => `<div class="fi"><span>${f.replace(/_/g, " ").replace("n burning", "burning neighbours").replace("max wind align", "downwind").replace("mean upslope", "uphill")}</span><div class="bar" style="width:${v / SM.importance[0][1] * 100}%"></div><span>${(v * 100).toFixed(0)}%</span></div>`).join("");
+
+  // ---------- hero KPIs ----------
+  {
+    const best = D.model.metrics && D.model.metrics[D.model.best_model];
+    $("kpiAuc").textContent = best && best.roc_auc ? best.roc_auc.toFixed(3) : "—";
+    $("kpiAucL").textContent = D.core ? "ML spread model ROC-AUC · 12k real records, unseen fires" : "ML ignition model ROC-AUC";
+    $("kpiUnits").textContent = D.core ? "6" : $("units").value;
+    $("kpiUnitsL").textContent = D.core ? "official units, each with own speed, capacity & cooldown" : "firefighting units";
+    if (D.core) $("chips").insertAdjacentHTML("afterbegin", `<span class="chip" style="color:#3ddc97;border-color:#3ddc9755">✅ Official Mission 01 core datasets</span>`);
+    $("kpiRun").onclick = () => { document.getElementById("fair").scrollIntoView({ behavior: "smooth" }); $("batch").click(); };
+  }
+
+  // ---------- fair test: 30 fires, baseline vs optimised ----------
+  $("batch").onclick = () => {
+    pause();
+    $("batchNote").textContent = "Running 30 fires…";
+    setTimeout(() => {
+      const cand = []; for (let i = 0; i < N * N; i++) if (!D.water[i] && D.risk[i] > 0.5) cand.push(i);
+      const tot = { baseline: [0, 0, 0, 0], optimised: [0, 0, 0, 0] }; let wins = 0, ties = 0;
+      for (let k = 0; k < 30; k++) {
+        const c = cand[(k * 1543 + 311) % cand.length], res = {};
+        for (const st of ["baseline", "optimised"]) {
+          const o = Object.assign(opts(st), { ignition: [[c % N, (c / N) | 0]], seed: 500 + k });
+          const m = FireSim.metrics(FireSim.run(D, o));
+          res[st] = m.burnedHa;
+          const t = tot[st]; t[0] += m.burnedHa; t[1] += m.containMin ?? 1440; t[2] += m.waterLoads; t[3] += m.assetsLost;
+        }
+        if (res.optimised < res.baseline) wins++; else if (res.optimised === res.baseline) ties++;
+      }
+      const row = (label, i, dp) => {
+        const b = tot.baseline[i] / 30, o = tot.optimised[i] / 30, pct = b ? (b - o) / b * 100 : 0;
+        return `<tr><td>${label}</td><td>${b.toFixed(dp)}</td><td>${o.toFixed(dp)}</td><td class="${pct > 0 ? "better" : ""}">${Math.abs(pct) < 0.5 ? "same" : pct > 0 ? pct.toFixed(0) + "% lower" : (-pct).toFixed(0) + "% higher"}</td></tr>`;
+      };
+      $("batchTable").innerHTML = "<tr><th>Average per fire</th><th>Baseline</th><th>AI-optimised</th><th>Change</th></tr>" +
+        row("Burned area (ha)", 0, 0) + row("Containment time (min)", 1, 0) + row("Water loads used", 2, 1) + row("Places reached by fire", 3, 2);
+      { const b = tot.baseline[0] / 30, o = tot.optimised[0] / 30;
+        $("kpiGain").textContent = b ? `${Math.round((b - o) / b * 100)}%` : "—";
+        $("kpiGainL").textContent = `less forest burned · AI won ${wins} of 30 fires`; $("kpiRun").textContent = "↻ Run again"; }
+      $("batchNote").textContent = `AI burned less in ${wins} fires, the same in ${ties}, more in ${30 - wins - ties} (weather: ${$("scenario").selectedOptions[0]?.textContent || "practice"}).`;
+    }, 30);
+  };
+
+  reset();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+TERRAIN: 4186 rows
+  removed 90 duplicate cells (0 duplicates disagreed; kept the first)
+  converted 180 elevations from feet to metres
+  70 invalid fuel densities (-999 sentinel) -> filled from neighbours
+  130 missing/invalid fuel moistures -> filled from neighbours
+  0 cells missing entirely
+  0 elevation spikes (> 300 m from neighbours) replaced by the neighbour median
+  land cover: {'forest': 1870, 'grass': 1015, 'shrub': 1005, 'rock': 206}; rock treated as non-burnable (206 cells)
+WEATHER PACKETS: 4087 rows
+  removed 171 duplicate packet ids
+  removed 110 repeated station reports (same station + time)
+  converted 1916 wind speeds from km/h to m/s
+  341 impossible wind speeds (<0 or >40 m/s, or missing) removed
+  343 impossible wind directions (<0 or >360 deg, e.g. 400/721 codes) removed
+  306 impossible humidity values removed
+  241 impossible temperatures (-999 codes) removed
+CORE WEATHER (hourly): 1571 rows
+  removed 35 repeated station reports (same station + time)
+  converted 794 wind speeds from km/h to m/s
+  75 impossible wind speeds (<0 or >40 m/s, or missing) removed
+  0 impossible wind directions (<0 or >360 deg, e.g. 400/721 codes) removed
+  0 impossible humidity values removed
+  0 impossible temperatures (-999 codes) removed
+THERMAL PACKETS: 60533 rows
+  removed 1354 duplicate packet ids
+  3972 missing readings (blank or -999 code) dropped
+  356 negative readings (sign errors, e.g. -0.35 / -35) -> sign flipped
+  340 'fraction' readings above 1 -> treated as percent
+  344 readings above 100% (sensor saturation) -> capped at 1.0
+  0 bad cell ids, 0 packets arriving before they were measured (dropped)
+  latency (arrival - measurement): median 2 steps, max 12
+HISTORICAL TRANSITIONS: 12120 rows from 120 past fires
+  removed 120 exact duplicates
+  removed 300 rows with missing values; ignition rate 19.7%

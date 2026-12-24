@@ -1,0 +1,42 @@
+{
+  "best_model": "Logistic Regression",
+  "metrics": {
+    "Logistic Regression": {
+      "roc_auc": 0.833,
+      "brier": 0.1165,
+      "accuracy": 0.836
+    },
+    "Gradient Boosting": {
+      "roc_auc": 0.828,
+      "brier": 0.1178,
+      "accuracy": 0.834
+    }
+  },
+  "feature_importance": [
+    [
+      "fuel_density",
+      0.2547
+    ],
+    [
+      "wind_toward_target_ms",
+      0.2524
+    ],
+    [
+      "slope_deg",
+      0.237
+    ],
+    [
+      "moisture",
+      0.2011
+    ],
+    [
+      "distance_m",
+      0.0548
+    ]
+  ],
+  "trained_on": "11700 real spread transitions from 120 past fires (official core data)",
+  "validation": "grouped 5-fold: whole past fires held out",
+  "train_rows": 11700,
+  "test_rows": 11700,
+  "risk_meaning": "spread susceptibility: mean chance of igniting from a burning neighbour (no wind)"
+}

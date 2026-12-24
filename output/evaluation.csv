@@ -1,0 +1,121 @@
+scenario,x,y,strategy,burned_ha,contained,contain_min,water_loads,travel_km,places_hit
+1,4,42,No action,2192,false,1440,0,0,0
+1,4,42,Baseline,7,true,60,7,17.55,0
+1,4,42,Optimised,6,true,60,5,18.181,0
+1,4,42,Optimised + AI station,6,true,60,5,14.957,0
+2,14,62,No action,3345,false,1440,0,0,0
+2,14,62,Baseline,141,true,330,62,50.608,0
+2,14,62,Optimised,33,true,150,26,32.648,0
+2,14,62,Optimised + AI station,23,true,100,18,23.937,0
+3,20,15,No action,2368,false,1440,0,0,0
+3,20,15,Baseline,8,true,70,7,22.12,0
+3,20,15,Optimised,8,true,80,7,24.165,0
+3,20,15,Optimised + AI station,1,true,10,1,3.369,0
+4,41,37,No action,3764,true,1120,0,0,0
+4,41,37,Baseline,2577,true,1440,224,203.294,0
+4,41,37,Optimised,3670,true,1200,187,169.221,0
+4,41,37,Optimised + AI station,4,true,20,5,6.622,0
+5,45,58,No action,3343,false,1440,0,0,0
+5,45,58,Baseline,157,true,430,77,72.989,0
+5,45,58,Optimised,31,true,140,24,30.651,0
+5,45,58,Optimised + AI station,6,true,60,6,18.299,0
+6,56,11,No action,3759,true,1130,0,0,0
+6,56,11,Baseline,4,true,60,4,17.716,0
+6,56,11,Optimised,3,true,30,3,9.808,0
+6,56,11,Optimised + AI station,3,true,30,3,10.001,0
+7,35,32,No action,2986,false,1440,0,0,0
+7,35,32,Baseline,35,true,130,26,26.355,0
+7,35,32,Optimised,673,true,1050,155,177.726,0
+7,35,32,Optimised + AI station,2,true,10,2,2.904,0
+8,5,56,No action,2465,false,1440,0,0,0
+8,5,56,Baseline,11,true,70,9,18.846,0
+8,5,56,Optimised,6,true,60,7,15.322,0
+8,5,56,Optimised + AI station,20,true,100,19,22.595,0
+9,9,8,No action,1831,false,1440,0,0,0
+9,9,8,Baseline,2,true,20,2,7.47,0
+9,9,8,Optimised,2,true,20,2,7.529,0
+9,9,8,Optimised + AI station,4,true,60,4,16.902,0
+10,29,27,No action,3765,true,1300,0,0,0
+10,29,27,Baseline,3028,false,1440,240,195.313,0
+10,29,27,Optimised,3645,false,1440,222,191.722,0
+10,29,27,Optimised + AI station,3,true,10,3,3.252,0
+11,50,50,No action,3014,false,1440,0,0,0
+11,50,50,Baseline,19,true,120,18,27.848,0
+11,50,50,Optimised,41,true,180,27,35.669,0
+11,50,50,Optimised + AI station,2,true,10,3,3.569,0
+12,7,4,No action,3226,false,1440,0,0,0
+12,7,4,Baseline,80,true,280,52,45.438,0
+12,7,4,Optimised,6,true,60,5,17.595,0
+12,7,4,Optimised + AI station,17,true,80,15,22.168,0
+13,23,22,No action,2411,false,1440,0,0,0
+13,23,22,Baseline,12,true,90,11,24.758,0
+13,23,22,Optimised,10,true,80,9,24.255,0
+13,23,22,Optimised + AI station,3,true,20,3,6.797,0
+14,2,46,No action,3101,false,1440,0,0,0
+14,2,46,Baseline,12,true,80,9,21.681,0
+14,2,46,Optimised,29,true,130,21,29.055,0
+14,2,46,Optimised + AI station,19,true,90,17,21.623,0
+15,49,0,No action,3020,false,1440,0,0,0
+15,49,0,Baseline,2,true,30,2,9.47,0
+15,49,0,Optimised,2,true,30,2,9.611,0
+15,49,0,Optimised + AI station,5,true,70,3,20.357,0
+16,42,17,No action,3748,true,1090,0,0,0
+16,42,17,Baseline,3737,true,1230,213,152.828,0
+16,42,17,Optimised,3725,true,1350,192,179.672,0
+16,42,17,Optimised + AI station,34,true,110,29,20.088,0
+17,53,40,No action,3409,true,1340,0,0,0
+17,53,40,Baseline,6,true,80,5,23.63,0
+17,53,40,Optimised,6,true,70,6,21.713,0
+17,53,40,Optimised + AI station,2,true,20,3,6.656,0
+18,27,61,No action,3458,false,1440,0,0,0
+18,27,61,Baseline,27,true,130,17,26.558,0
+18,27,61,Optimised,15,true,80,14,20.623,0
+18,27,61,Optimised + AI station,13,true,70,11,18.15,0
+19,49,13,No action,3503,false,1440,0,0,0
+19,49,13,Baseline,3,true,30,3,10.281,0
+19,49,13,Optimised,3,true,30,3,10.422,0
+19,49,13,Optimised + AI station,1,true,10,2,2.862,0
+20,44,35,No action,3745,true,1020,0,0,0
+20,44,35,Baseline,3729,true,1020,188,107.794,0
+20,44,35,Optimised,3703,true,1070,163,130.251,0
+20,44,35,Optimised + AI station,10,true,50,10,13.374,0
+21,43,57,No action,3230,false,1440,0,0,0
+21,43,57,Baseline,29,true,130,25,28.796,0
+21,43,57,Optimised,7,true,70,6,16.819,0
+21,43,57,Optimised + AI station,7,true,50,7,14.795,0
+22,20,10,No action,3658,false,1440,0,0,0
+22,20,10,Baseline,12,true,100,11,28.072,0
+22,20,10,Optimised,13,true,100,13,28.344,0
+22,20,10,Optimised + AI station,1,true,10,1,3.511,0
+23,6,31,No action,1946,false,1440,0,0,0
+23,6,31,Baseline,2,true,10,2,3.894,0
+23,6,31,Optimised,2,true,10,2,3.894,0
+23,6,31,Optimised + AI station,2,true,10,2,2.78,0
+24,21,54,No action,3457,false,1440,0,0,0
+24,21,54,Baseline,27,true,130,24,26.779,0
+24,21,54,Optimised,30,true,140,26,29.941,0
+24,21,54,Optimised + AI station,3,true,20,3,6.732,0
+25,51,6,No action,2968,false,1440,0,0,0
+25,51,6,Baseline,57,true,200,26,35.576,0
+25,51,6,Optimised,48,true,190,23,39.36,0
+25,51,6,Optimised + AI station,29,true,120,18,23.937,0
+26,3,26,No action,3196,false,1440,0,0,0
+26,3,26,Baseline,1,true,10,1,3.794,0
+26,3,26,Optimised,1,true,10,2,3.794,0
+26,3,26,Optimised + AI station,3,true,40,4,12.198,0
+27,27,49,No action,2559,false,1440,0,0,0
+27,27,49,Baseline,9,true,80,7,22.109,0
+27,27,49,Optimised,10,true,80,7,21.927,0
+27,27,49,Optimised + AI station,4,true,40,4,11.229,0
+28,7,3,No action,3358,false,1440,0,0,0
+28,7,3,Baseline,2940,false,1440,233,190.227,0
+28,7,3,Optimised,23,true,130,16,30.91,0
+28,7,3,Optimised + AI station,24,true,110,18,25.389,0
+29,36,20,No action,2796,false,1440,0,0,0
+29,36,20,Baseline,20,true,100,14,26.141,0
+29,36,20,Optimised,24,true,130,18,31.272,0
+29,36,20,Optimised + AI station,8,true,50,8,14.539,0
+30,20,44,No action,3601,false,1440,0,0,0
+30,20,44,Baseline,25,true,100,20,23.365,0
+30,20,44,Optimised,53,true,200,43,38.498,0
+30,20,44,Optimised + AI station,3,true,10,3,2.904,0
