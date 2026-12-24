@@ -162,4 +162,4 @@ docs/TECHNICAL.md     the detailed technical documentation
 
 ---
 
-*Built by Swarna Janani & team for OotyHacks 2026.* 🌲
+*Built by AXIS team for OotyHacks 2026.* 🌲
